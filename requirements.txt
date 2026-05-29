@@ -1,0 +1,27 @@
+# =============================================================================
+# PI-DLinear: A Physics-Aware Framework for Short-Term GPU Power Forecasting
+# Python 3.9+ recommended. Tested versions are shown in comments.
+# =============================================================================
+
+# --- core deep learning / data ---
+torch>=2.2            # tested: 2.7.1+cu126 (install the build matching your CUDA)
+numpy>=1.24           # tested: 2.0.2
+pandas>=2.0           # tested: 2.2.3
+scikit-learn>=1.3     # tested: 1.6.1  (StandardScaler for normalization)
+scipy>=1.10           # tested: 1.13.1
+matplotlib>=3.7       # tested: 3.9.4  (test/throttle plots)
+
+# --- model building blocks used by the SOTA baselines ---
+einops>=0.7           # tested: 0.8.1
+reformer-pytorch>=1.4 # tested: 1.4.4  (required by the Reformer baseline)
+sympy>=1.12           # tested: 1.13.3 (FEDformer wavelet utilities)
+statsmodels>=0.14     # tested: 0.14.5
+sktime>=0.30          # tested: 0.38.5
+tqdm>=4.65            # tested: 4.67.1
+
+# --- optional: experiment logging (opt-in via --use_wandb True) ---
+wandb>=0.16           # tested: 0.26.1
+
+# --- optional: only for the dBG graph-encoder experiments (NOT used by PI-DLinear) ---
+# networkx>=3.0        # tested: 3.2.1
+# torch-geometric>=2.5 # tested: 2.6.1

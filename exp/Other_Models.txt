@@ -1,0 +1,432 @@
+
+#!/bin/bash
+# ===========================================================
+# Run DLinear (with PI-constraints) on MIT1 GPU dataset
+# (multivariate: MS, 7 features)
+# ===========================================================
+
+# -------- Fixed constants --------
+is_training=1
+features="MS"        # multivariate input, single target (last channel)
+num_features=7       # utilization_gpu_pct, utilization_memory_pct,
+                     # memory_free_MiB, memory_used_MiB,
+                     # temperature_gpu, temperature_memory, power_draw_W
+itr=1
+des="Exp"
+
+# -------- Dataset and model sets --------
+datasets=("MIT1")     # folder name remains MIT
+#seq_lens=(240 360 480 600)
+#pred_lens=(5 10 20 40 80)
+#seq_lens=(720 1440 2880 4320 5760)
+#pred_lens=(5 10 20 40 80)
+seq_lens=(240 360 480 600)
+pred_lens=(5 10 20 40 80)
+# ===========================================================
+# ---------------------- DLinear -----------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model DLinear \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr $itr 
+    done
+  done
+done
+# ===========================================================
+# ---------------------- FEDformer ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model FEDformer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+
+# ===========================================================
+# ---------------------- LightTS -----------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model LightTS \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr $itr
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- TiDE -------------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model TiDE \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 2 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --d_model 256 \
+        --d_ff 256 \
+        --dropout 0.3 \
+        --batch_size 512 \
+        --learning_rate 0.1 \
+        --patience 5 \
+        --train_epochs 10 \
+        --des $des \
+        --target power_draw_W \
+        --itr $itr
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- Reformer ----------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model Reformer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr $itr
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- Transformer ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model Transformer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- TimeXer ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model TimeXer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- TSMixer ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model TSMixer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- Nonstationary_Transformer ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model Nonstationary_Transformer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- Pyraformer ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model Pyraformer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- PatchTST ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model PatchTST \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \        
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- FiLM ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model FiLM \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done
+
+# ===========================================================
+# ---------------------- Crossformer ---------------------------
+# ===========================================================
+for dataset in "${datasets[@]}"; do
+  for seq_len in "${seq_lens[@]}"; do
+    for pred_len in "${pred_lens[@]}"; do
+      python -u run.py \
+        --task_name long_term_forecast \
+        --is_training $is_training \
+        --root_path ./dataset/$dataset/ \
+        --data_path ${dataset}.csv \
+        --model_id ${dataset}_${seq_len}_${pred_len} \
+        --model Crossformer \
+        --data $dataset \
+        --features $features \
+        --seq_len $seq_len \
+        --label_len 6 \
+        --pred_len $pred_len \
+        --e_layers 2 \
+        --d_layers 1 \
+        --factor 3 \
+        --enc_in $num_features \
+        --dec_in $num_features \
+        --c_out 1 \
+        --des $des \
+        --target power_draw_W \
+        --itr 1
+    done
+  done
+done

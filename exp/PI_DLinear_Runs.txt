@@ -1,0 +1,160 @@
+#!/bin/bash
+# ============================================================
+# PI-DLinear with Autodiff Second-Order Physics
+# ============================================================
+
+# Basic settings
+MODEL="TiDE"
+DATA="MIT1"
+DATA_PATH="MIT1.csv"
+BATCH_SIZE=64
+TRAIN_EPOCHS=10
+
+# Physics settings
+USE_PHYSICS=True
+USE_AUTODIFF_PHYSICS=True
+PHYSICS_LAMBDA=0.05
+THROTTLE_LAMBDA=0.1
+PHYSICS_DT=1
+
+# Adaptive lambda settings
+ADAPTIVE_LAMBDA=True
+INIT_LAMBDA_U=1.0
+INIT_LAMBDA_R=0.005
+INIT_LAMBDA_RATE=0.001
+INIT_LAMBDA_SECOND=0.001
+LAMBDA_LR=0.01
+
+# Temperature head settings
+TEMP_HEAD_HIDDEN=64
+
+# Other settings
+USE_TIME_WEIGHTING=True
+USE_THROTTLE_LOSS=True
+MOVING_AVG=15
+PATIENCE=3
+
+# -------- Grid Search Space --------
+seq_lens=(240 360 480 600)
+pred_lens=(5 10 20 40 80)
+physics_lambdas=(0.0025)
+init_lambda_r=(0.01)
+# ===========================================================
+# PI-DLINEAR GRID SEARCH
+# ===========================================================
+echo ""
+echo "========================================================"
+echo "PHASE 2: PI-DLINEAR GRID SEARCH"
+echo "========================================================"
+
+for seq_len in "${seq_lens[@]}"; do
+  for pred_len in "${pred_lens[@]}"; do
+    for pl in "${physics_lambdas[@]}"; do
+        for ilr in "${INIT_LAMBDA_R[@]}"; do
+    echo "Running: seq_len=${seq_len}, pred_len=${pred_len}"
+    
+        python -u run.py \
+            --task_name long_term_forecast \
+            --is_training 1 \
+            --root_path ./dataset/MIT1/ \
+            --data_path MIT1.csv \
+            --model_id "MIT1_${seq_len}_${pred_len}_autodiff" \
+            --model DLinear \
+            --data MIT1 \
+            --features MS \
+            --seq_len $seq_len \
+            --pred_len $pred_len \
+            --enc_in 5 \
+            --dec_in 5 \
+            --c_out 1 \
+            --batch_size 64 \
+            --use_physics \
+            --use_autodiff_physics True \
+            --physics_lambda $pl \
+            --init_lambda_r $ilr \
+            --throttle_lambda 0.1 \
+            --itr 1
+        done
+    done
+  done
+done
+
+echo "Grid search complete!"
+
+#!/bin/bash
+# ============================================================
+# PI-DLinear with Autodiff Second-Order Physics
+# ============================================================
+
+# Basic settings
+MODEL="TiDE"
+DATA="MIT1"
+DATA_PATH="MIT1.csv"
+BATCH_SIZE=64
+TRAIN_EPOCHS=10
+
+# Physics settings
+USE_PHYSICS=True
+USE_AUTODIFF_PHYSICS=True
+PHYSICS_LAMBDA=0.05
+THROTTLE_LAMBDA=0.1
+PHYSICS_DT=1
+
+# Adaptive lambda settings
+ADAPTIVE_LAMBDA=True
+INIT_LAMBDA_U=1.0
+INIT_LAMBDA_R=0.005
+INIT_LAMBDA_RATE=0.001
+INIT_LAMBDA_SECOND=0.001
+LAMBDA_LR=0.01
+
+# Temperature head settings
+TEMP_HEAD_HIDDEN=64
+
+# Other settings
+USE_TIME_WEIGHTING=True
+USE_THROTTLE_LOSS=True
+MOVING_AVG=15
+PATIENCE=3
+
+# -------- Grid Search Space --------
+seq_lens=(240 360 480 600)
+pred_lens=(5 10 20 40 80)
+physics_lambdas=(0.0025)
+init_lambda_r=(0.01)
+# ===========================================================
+# PI-DLINEAR GRID SEARCH
+# ===========================================================
+echo ""
+echo "========================================================"
+echo "PHASE 2: PI-DLINEAR GRID SEARCH"
+echo "========================================================"
+
+for seq_len in "${seq_lens[@]}"; do
+  for pred_len in "${pred_lens[@]}"; do
+    for pl in "${physics_lambdas[@]}"; do
+        for ilr in "${INIT_LAMBDA_R[@]}"; do
+    echo "Running: seq_len=${seq_len}, pred_len=${pred_len}"
+    
+        python -u run.py \
+            --task_name long_term_forecast \
+            --is_training 1 \
+            --root_path ./dataset/MIT1/ \
+            --data_path MIT1.csv \
+            --model_id "MIT1_${seq_len}_${pred_len}_autodiff" \
+            --model TiDE \
+            --data MIT1 \
+            --features MS \
+            --seq_len $seq_len \
+            --pred_len $pred_len \
+            --enc_in 5 \
+            --dec_in 5 \
+            --c_out 1 \
+            --batch_size 64 \
+            --itr 1
+        done
+    done
+  done
+done
+
+echo "Grid search complete!"
