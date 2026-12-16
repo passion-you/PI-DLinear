@@ -1,6 +1,29 @@
 # PI-DLinear: A Physics-Aware Framework for Short-Term GPU Power Forecasting of AI Data Centers
 
-**课程复现** · [课程报告 report.md](report.md) · [相关工作检索 Agent 进展综述](agent_progress.md)
+## 课程复现
+
+**[课程报告 report.md](report.md)　·　[相关工作检索 Agent 综述](agent_progress.md)　·　[Git 开发记录](report.md#7-git-开发记录)**
+
+| 阅读论文 | 复现实验 | 检查实验结果 |
+| --- | --- | --- |
+| [选题资格](report.md#1-选题资格) · [方法流程图](report.md#方法流程与创新位置) | [安装与数据准备](report.md#4-运行环境与数据准备) · [运行脚本](course/quick_run.py) | [指标与图表](report.md#5-本地运行结果) · [终端截图](report.md#真实终端截图) |
+| [原文贡献](report.md#原文贡献) · [公式与源码行号](report.md#3-论文公式与代码对应) | [免训练重绘](report.md#复算与绘图) · [预测数据](evidence/test-forecasts.npz) | [逐步误差](evidence/forecast-summary.json) · [实验日志](evidence/) |
+
+### 在这段 MIT1 数据上，哪种方法误差最低？
+
+用过去 240 分钟预测接下来 20 分钟。对 749 个测试窗口逐步比较，**第 1–5 分钟沿用最近一次功率读数最准确，第 6–20 分钟 DLinear 的平均绝对误差最低**。整个预测区间内，DLinear、持续性预测和 PI-DLinear 的平均绝对误差分别为 674.30 W、697.64 W 和 712.78 W。结果仅覆盖一周切片和一种窗口配置。
+
+[![逐分钟比较三种预测方法的平均绝对误差，点击查看完整分析](evidence/lead-mae.png)](report.md#5-本地运行结果)
+
+### 项目结构
+
+![按用途查找数据与模型、实验与图表、检索与报告的文件路径](evidence/project-map.svg)
+
+[模型实现](models/DLinear.py) · [物理损失](exp/exp_long_term_forecasting.py) · [实验与绘图脚本](course/) · [检索 Agent](research_agent/) · [全部提交](https://github.com/passion-you/PI-DLinear/commits/main/)
+
+---
+
+## 上游项目说明
 
 Official code for the KDD 2026 paper
 **"A Physics-Aware Framework for Short-Term GPU Power Forecasting of AI Data Centers"**

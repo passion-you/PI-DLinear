@@ -5,12 +5,29 @@
 - **论文** · KDD 2026，pp. 4115–4126，DOI `10.1145/3770855.3818033`。公式编号采用作者公开的 arXiv v1。 [正式书目](https://elmi.hbku.edu.qa/en/publications/a-physics-aware-framework-for-short-term-gpu-power-forecasting-of-2/) · [作者预印本](https://arxiv.org/html/2605.04074v1)
 - **仓库** · [作者源码](https://github.com/mohammad-alshaikh-saleh/PI-DLinear) · [课程项目 Fork](https://github.com/passion-you/PI-DLinear) · [相关工作检索 Agent 进展](agent_progress.md)
 
+## 目录
+
+| 论文与实现 | 实验与证据 | 项目与检索 |
+| --- | --- | --- |
+| [1　选题资格](#1-选题资格) | [4　环境与数据](#4-运行环境与数据准备) | [项目结构](#项目结构) |
+| [2　研究问题与贡献](#2-论文解决的问题) | [5　实验结果](#5-本地运行结果) | [6　检索 Agent 与创新方向](#6-检索-agent-与课程创新方向) |
+| [方法流程图](#方法流程与创新位置) | [终端截图与日志](#真实终端截图) | [Agent 进展综述](agent_progress.md) |
+| [3　公式与源码行号](#3-论文公式与代码对应) | [复算与绘图](#复算与绘图) | [7　Git 开发记录](#7-git-开发记录) |
+
+**本次复现的主要发现**　在 MIT1 连续一周的切片上，用 240 分钟历史预测未来 20 分钟。DLinear 的平均绝对误差为 674.30 W，PI-DLinear 为 712.78 W。逐分钟比较时，前 5 分钟直接沿用最近一次实测值的误差更低。下面将论文原有结论与本次实验分开说明。
+
+## 项目结构
+
+![PI-DLinear 的数据与模型、实验与图表、检索与报告三组文件](evidence/project-map.svg)
+
+图中路径均相对于仓库根目录。复现实验从 [quick_run.py](course/quick_run.py) 开始，查看物理约束可直接打开 [训练与测试代码](exp/exp_long_term_forecasting.py#L857)。如需核实检索过程，可对照 [Agent 源码](research_agent/agent.py) 和 [在线检索记录](evidence/agent-run.json)。
+
 ## 1. 选题资格
 
 | 评分条件 | 证据 |
 | --- | --- |
 | CCF A 类 | KDD 2026 研究赛道正式会议长文，共 12 页。SIGKDD 属于 CCF 数据库 / 数据挖掘 / 内容检索 A 类。[KDD 论文目录](https://kdd2026.kdd.org/papers/) · [CCF 官方目录](https://www.ccf.org.cn/Academic_Evaluation/DM_CS/) |
-| 近 12 个月发布代码 | 上游首提交为 `787cd5e`，提交日期 2026-05-29。公开 `v1.0.0` Release 于 2026-06-02 02:00:31（北京时间）发布。以 2026-12-17 核验日期为准，两个日期都在近 12 个月内。[首提交](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/commit/787cd5e0585b413daf7d28e5f2fda88b3a472dad) · [Release](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/releases/tag/v1.0.0) |
+| 近 12 个月发布代码 | 上游首提交为 `787cd5e`，提交日期 2026-05-29。公开 `v1.0.0` Release 于 2026-06-02 03:00:31（北京时间）发布。以 2026-12-17 核验日期为准，两个日期都在近 12 个月内。[首提交](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/commit/787cd5e0585b413daf7d28e5f2fda88b3a472dad) · [Release](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/releases/tag/v1.0.0) |
 | 本届及历届未被同学选用 | **待课程选题登记表核对。** GitHub 记录可验证代码发布时间和版本，班级查重需依据课程内部记录。 |
 
 最初给出的 DOI `10.1145/3770855.3818924` 对应同届的 *MoE-Pointer*，本文采用上面的正式 DOI。 [原 DOI 元数据](https://api.crossref.org/works/10.1145/3770855.3818924)
@@ -36,7 +53,7 @@ flowchart LR
     A["MIT1 五变量分钟序列"] --> B["时间切分与训练集标准化"]
     B --> C["历史序列 X"]
     C --> D["趋势与余项分解 · 式 3"]
-    D --> E["双线性投影 · 式 4–6"]
+    D --> E["趋势与余项分别线性投影后相加 · 式 4–6"]
     E --> F["未来功率 P̂ · 推理输出"]
     F --> G["预测误差 MSE"]
     B --> H["训练期未来实测温度、利用率与功率"]
@@ -84,7 +101,10 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\python.exe -m pip install -r course/requirements.txt
 .venv\Scripts\python.exe course/quick_run.py --output r --epochs 5
+.venv\Scripts\python.exe course/analyze_results.py --run r --output figures
 ```
+
+`r` 应为新目录或空目录。第一条实验命令训练模型并保存预测数组，第二条命令核对数组并生成分析图。若只想检查已发布的实验结果，可直接[使用仓库中的预测文件重绘](#复算与绘图)。
 
 [MIT1.csv](dataset/MIT1/MIT1.csv) 是作者随代码发布的 MIT Supercloud 分钟级 GPU 聚合文件，共 330,508 条。字段顺序为 `minute, utilization_gpu_pct, utilization_memory_pct, temperature_gpu, temperature_memory, power_draw_W`，训练时只将后五列输入模型。完整文件存在少量时间缺口。本次脚本从原表按顺序选择首个连续 10,080 分钟区间，以保持 $\Delta t=60$ s。数据加载器按时间切分 70%/20%/10%，只用训练段拟合 `StandardScaler`。论文 3.1–3.2 节描述的是 Min-Max 归一化。这里按发布代码标准化，并在测试时反变换回 W。 [原始遥测说明](https://github.com/MIT-AI-Accelerator/MIT-Supercloud-Dataset) · [加载器](data_provider/pv_data_loader.py#L75)
 
@@ -100,20 +120,63 @@ py -3.12 -m venv .venv
 
 ## 5. 本地运行结果
 
-在 Windows CPU 上实跑两组 `240→20`，使用同一真实数据切片、随机种子 2021、批大小 64 和最多 5 个 epoch。DLinear 完成 5 轮，PI-DLinear 在第 4 轮触发早停，测试使用各自验证损失最低的检查点。切片覆盖 2021-02-08 17:12 至 2021-02-15 17:11，划分后含 6,797 个训练窗、1,757 个验证窗、749 个测试窗。两组模型评估用到相同的真实功率数组，按保存的预测与真值重算并核对三个指标。
+在 Windows CPU 上对 DLinear 和 PI-DLinear 使用相同的 MIT1 切片、随机种子 2021、批大小 64 和最多 5 轮训练。切片从 2021-02-08 17:12 到 2021-02-15 17:11，按时间划分后得到 6,797 个训练窗口、1,757 个验证窗口和 749 个测试窗口。DLinear 完成 5 轮，PI-DLinear 在第 4 轮触发早停。测试使用各自验证损失最低的检查点。
 
-| 模型 | MAE（W） | MSE（W²） | RMSE（W） |
-| --- | ---: | ---: | ---: |
-| DLinear | 674.30 | 812,739.38 | 901.52 |
-| PI-DLinear | 712.78 | 895,841.25 | 946.49 |
+为判断训练模型能否超过最简单的预测规则，另加**持续性预测**。每个窗口只读取历史序列最后一个功率值，把它作为未来 20 分钟每一分钟的预测值。三种方法使用相同的预测起点与实测真值。
 
-相对 DLinear，PI-DLinear 的 MAE 变化 +5.71%，RMSE 变化 +4.99%。这些差异来自同一周、单个窗口配置和一次训练。 全部 20 组窗口与基线网格未运行。上游测试时的节流计数每批只读第一个窗口，并将功率跌幅作为事件代理，因此截图中的节流计数不作为节流准确率结论。
+| 方法 | MAE（W）↓ | MSE（W²）↓ | RMSE（W）↓ | 绝对误差 P95（W）↓ |
+| --- | ---: | ---: | ---: | ---: |
+| 持续性预测 | 697.64 | 862,032.47 | 928.46 | **1,970.81** |
+| DLinear | **674.30** | **812,739.38** | **901.52** | 1,986.60 |
+| PI-DLinear | 712.78 | 895,841.25 | 946.49 | 2,073.23 |
 
-![本地运行输出。图中取自保存的真实进程日志及指标数组](evidence/run-output.png)
+**DLinear 的整体 MAE 最低。** 与 DLinear 相比，PI-DLinear 的 MAE 高 5.71%，RMSE 高 4.99%。本次使用一个随机种子和一种 `240→20` 配置，未运行论文的完整实验网格，也未单独测量修正时间步长的影响。结果不足以判断物理约束在其他负载和时间跨度下的效果。
 
-![第 1 和 20 分钟预测步在测试集上的功率对比](evidence/forecast.png)
+### 预测误差随提前量的变化
 
-[原始 DLinear 日志](evidence/DLinear.log) · [原始 PI-DLinear 日志](evidence/PI-DLinear.log) · [复现配置、切片哈希与指标](evidence/run-metrics.json)
+![图 1。每个预测步的平均绝对误差，前五步持续性预测最低，后十五步 DLinear 最低](evidence/lead-mae.png)
+
+**图 1　逐分钟比较。** 每个点是同一提前量在 749 个窗口上的平均绝对误差。第 1 分钟，持续性预测为 431.34 W，低于 DLinear 的 584.01 W。第 6 分钟起，DLinear 连续 15 个预测步的 MAE 最低。到第 20 分钟，DLinear 为 732.31 W，PI-DLinear 为 776.19 W，持续性预测为 782.07 W。横轴表示同一次 20 步预测中的不同提前量，所有点来自同一组模型。
+
+### 绝对误差的分布
+
+![图 2。三种方法的绝对误差累计分布、误差中位数和第 95 百分位数](evidence/error-distribution.png)
+
+**图 2　典型误差与较大误差。** 绝对误差不超过 1 kW 的预测占比，DLinear 为 78.2%，PI-DLinear 和持续性预测均约为 76.1%。若关注第 95 百分位数，持续性预测比 DLinear 低约 16 W。两个指标关注的误差范围不同。
+
+每种方法共有 $749 \times 20 = 14\,980$ 个“预测起点、提前量”组合。滑动窗口相互重叠，覆盖 **768 个不同的目标分钟**。这里用全部组合描述误差分布，不能将它们当作 14,980 次独立试验。
+
+### 预测曲线与事件覆盖
+
+![图 3。第 1 分钟和第 20 分钟的实际功率与两组模型的预测功率](evidence/forecast.png)
+
+**图 3　按时间查看预测偏差。** 上、下两幅图分别固定在第 1 和第 20 个预测步，横轴为按时间排序的预测窗口，纵轴为功率（kW）。同一窗口在两幅图中对应的目标时刻相差 19 分钟。
+
+上游[节流统计](exp/exp_long_term_forecasting.py#L1226)仅取每批首个窗口。此次另外检查全部 749 个测试窗口，在每个预测区间内逐对比较相邻分钟的实测功率，**没有窗口出现超过 15% 的单分钟下降**。该规则只是功率急降的代理指标，数据中也没有硬件节流标签，因此不能据此估算节流召回率。
+
+### 真实终端截图
+
+![图 4。Git Bash 实跑两组模型时的窗口截图，含命令、切片 SHA-256、模型指标和真值一致性检查](evidence/terminal.png)
+
+**图 4　Windows 上的 Git Bash 实验窗口。** 截图记录了重新训练和测试结束时的原始输出。`(749, 20, 1)` 分别表示测试窗口数、预测步数和目标通道数。截图中的 `../../r2` 是本次使用的短输出路径，可替换为第 4 节的 `r`。重新运行后，两个模型的预测、真值与指标文件均与首次运行逐字节一致。
+
+[DLinear 日志](evidence/DLinear.log) · [PI-DLinear 日志](evidence/PI-DLinear.log) · [运行配置与切片哈希](evidence/run-metrics.json) · [逐步误差及分位数](evidence/forecast-summary.json)
+
+### 复算与绘图
+
+在仓库根目录运行下列命令即可从[压缩预测数组](evidence/test-forecasts.npz)重绘图 1 和图 2。该路径只需要 Python、NumPy 和 Matplotlib，无需训练模型。已按第 4 节安装环境时可跳过前两行。
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install numpy==2.3.5 matplotlib==3.9.4
+.venv\Scripts\python.exe course/analyze_results.py --bundle evidence/test-forecasts.npz --output figures
+```
+
+[复算脚本](course/analyze_results.py)从原始 MIT1 文件重建切片，检查 SHA-256，再校验每个目标值与时间窗口是否对齐。为容纳标准化和反变换的单精度舍入，功率允许 0.002 W 的绝对偏差。检查通过后，[绘图脚本](course/plot_results.py)生成 `lead-mae.png` 和 `error-distribution.png`，同时保存 `forecast-summary.json`。缺少中文字体时图中使用英文标签。
+
+表中两组训练模型的 MAE、MSE、RMSE 沿用终端输出。复算脚本使用双精度计算，MSE 与单精度原始输出相差小于 0.05 W²。持续性预测及三种方法的百分位数均来自复算脚本。
+
+[返回目录](#目录) · [查看开发记录](#7-git-开发记录)
 
 ## 6. 检索 Agent 与课程创新方向
 
@@ -128,6 +191,25 @@ py -3.12 research_agent/agent.py --offline --report offline_review.md --journal 
 
 初步查重发现，同类数据上已有自适应功率区间，数据中心已有观测器容错和预测功率预算专利。候选方向改为温度遥测可疑时保留多种故障解释，以所有可行假设共享的功率轨迹推导机架新增功率预算，空集或双温度通道失效时冻结新增预算。技术对照、证据缺口和实验计划见 [Agent 进展综述](agent_progress.md) 与 [检索日志](evidence/agent-run.json)。现阶段属于待验证技术方案，专利新颖性、创造性及技术效果尚待进一步核实。
 
-## 7. Git 复现记录
+## 7. Git 开发记录
 
-上游基点为 `787cd5e0585b413daf7d28e5f2fda88b3a472dad`。课程提交从该版本创建 `coursework/pi-dlinear`，按公式与时间修正、检索 Agent、报告与实验材料执行独立提交。`git log --oneline` 可查看每次提交，`git diff 787cd5e..HEAD` 可审核课程改动。GitHub 项目首页的 README 提供本报告与 Agent 综述入口。
+课程开发从上游首提交创建 `coursework/pi-dlinear` 分支，并将完成的提交推送到 Fork 的 `main`。下表按开发顺序列出关键提交，点击短哈希可查看对应的文件差异。
+
+| 日期 | 提交 | 具体改动 | 核查入口 |
+| --- | --- | --- | --- |
+| 2026-05-29 | [`787cd5e`](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/commit/787cd5e0585b413daf7d28e5f2fda88b3a472dad) | 作者发布初始模型、MIT1 数据与训练代码 | [上游版本](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/tree/787cd5e0585b413daf7d28e5f2fda88b3a472dad) |
+| 2026-12-17 | [`4fba06e`](https://github.com/passion-you/PI-DLinear/commit/4fba06e25467833a473b176f3c95326c2646e65f) | 标注论文公式，向二阶热残差传递真实采样间隔 | [公式对照](#3-论文公式与代码对应) |
+| 2026-12-17 | [`6e1a2ac`](https://github.com/passion-you/PI-DLinear/commit/6e1a2ac094cd5294cd119d2c5c9c0a970c64f0b3) | 添加检索 Agent、检索日志和相关工作综述 | [检索过程](agent_progress.md#检索过程) |
+| 2026-12-17 | [`cfc9ed1`](https://github.com/passion-you/PI-DLinear/commit/cfc9ed14a63f87276c1c76ed1abc816540fd73bf) | 发布课程报告、CPU 复现脚本和首次实验结果 | [首次运行指标](evidence/run-metrics.json) |
+| 2026-12-17 | [`ea2111e`](https://github.com/passion-you/PI-DLinear/commit/ea2111e58455e5e3ec752b9edf9498a519a319dc) | 整理终端输出，重新训练并截取实验窗口 | [终端截图](#真实终端截图) |
+| 2026-12-17 | [`abfe042`](https://github.com/passion-you/PI-DLinear/commit/abfe042d4147a40dedbf4d94fa584393050c0bcf) | 加入持续性预测、全窗口复算、预测文件与两张分析图 | [复算与绘图](#复算与绘图) |
+
+在本地克隆中可按顺序检查开发历史，并将课程改动与作者的首个版本比较。
+
+```bash
+git log --reverse --oneline 787cd5e..HEAD
+git diff --stat 787cd5e..HEAD
+git show 4fba06e -- exp/exp_long_term_forecasting.py
+```
+
+[完整提交历史](https://github.com/passion-you/PI-DLinear/commits/main/) · [课程改动总览](https://github.com/passion-you/PI-DLinear/compare/787cd5e0585b413daf7d28e5f2fda88b3a472dad...main) · [返回目录](#目录) · [仓库首页](README.md)

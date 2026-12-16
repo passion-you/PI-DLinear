@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="456" viewBox="0 0 1140 456" role="img" aria-labelledby="title desc">
+  <title id="title">PI-DLinear 项目结构与主要文件</title>
+  <desc id="desc">从仓库根目录按用途查找数据与模型、实验与图表、检索与报告。路径均相对于仓库根目录。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #425c72; font-size: 16px }
+    .file, .root { font-family: Consolas, "Liberation Mono", monospace; font-size: 16px; font-weight: bold; fill: #172e41 }
+    .root { font-size: 21px; fill: white; text-anchor: middle }
+    .group { font-size: 20px; font-weight: bold; text-anchor: middle }
+    .tree { stroke: #9db2c2; stroke-width: 2; fill: none; stroke-linejoin: round }
+  </style>
+  <rect width="1140" height="456" fill="#fff" rx="10"/>
+  <path d="M570 57V103M194 103V80H946V103" class="tree"/>
+  <rect x="464" y="12" width="212" height="46" rx="7" fill="#152c40"/>
+  <text x="570" y="42" class="root">PI-DLinear/</text>
+  <g transform="translate(15 102)">
+    <rect width="358" height="338" rx="9" fill="#f4f7fa"/>
+    <rect width="358" height="52" rx="9" fill="#e2ebf4"/>
+    <text class="group" x="179" y="34" style="fill:#2d5072">数据与模型</text>
+    <text class="file" x="22" y="88">dataset/MIT1/MIT1.csv</text>
+    <text x="22" y="113">分钟级 GPU 遥测数据</text>
+    <text class="file" x="22" y="154">data_provider/pv_data_loader.py</text>
+    <text x="22" y="179">时间切分、标准化与滑动窗口</text>
+    <text class="file" x="22" y="220">models/DLinear.py</text>
+    <text x="22" y="245">趋势与余项的线性预测</text>
+    <text class="file" x="22" y="286">exp/exp_long_term_forecasting.py</text>
+    <text x="22" y="311">热平衡约束、训练与测试</text>
+  </g>
+  <g transform="translate(391 102)">
+    <rect width="358" height="338" rx="9" fill="#f1f8f7"/>
+    <rect width="358" height="52" rx="9" fill="#d8efeb"/>
+    <text class="group" x="179" y="34" style="fill:#02685f">实验与图表</text>
+    <text class="file" x="22" y="88">course/quick_run.py</text>
+    <text x="22" y="113">用同一切片训练并测试两个模型</text>
+    <text class="file" x="22" y="154">course/analyze_results.py</text>
+    <text x="22" y="179">核对真值，计算基线与误差</text>
+    <text class="file" x="22" y="220">course/plot_results.py</text>
+    <text x="22" y="245">绘制逐步误差和累计分布</text>
+    <text class="file" x="22" y="286">evidence/</text>
+    <text x="22" y="311">预测数组、图表、截图和日志</text>
+  </g>
+  <g transform="translate(767 102)">
+    <rect width="358" height="338" rx="9" fill="#fdf7f2"/>
+    <rect width="358" height="52" rx="9" fill="#f9e7d9"/>
+    <text class="group" x="179" y="34" style="fill:#9f4210">检索与报告</text>
+    <text class="file" x="22" y="88">research_agent/agent.py</text>
+    <text x="22" y="113">执行检索、去重和排序</text>
+    <text class="file" x="22" y="154">research_agent/topic.json</text>
+    <text x="22" y="179">查询分支与人工核对的文献</text>
+    <text class="file" x="22" y="220">agent_progress.md</text>
+    <text x="22" y="245">相关工作与候选创新方案</text>
+    <text class="file" x="22" y="286">report.md</text>
+    <text x="22" y="311">论文解读、实验结果与开发记录</text>
+  </g>
+</svg>
