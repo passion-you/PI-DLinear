@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-17",
+  "offline": false,
+  "events": [
+    {
+      "step": 1,
+      "focus": "分钟级功率预测",
+      "action": "draft",
+      "engine": "crossref",
+      "query": "GPU data center short term power forecasting physics aware DLinear telemetry",
+      "received": 6,
+      "selected": [
+        "https://doi.org/10.1145/3770855.3818033"
+      ]
+    },
+    {
+      "step": 2,
+      "focus": "热故障与观测器",
+      "action": "draft",
+      "engine": "crossref",
+      "query": "incremental modeling monitoring embedded CPU GPU chips thermal fault observer temperature sensor",
+      "received": 6,
+      "selected": []
+    },
+    {
+      "step": 3,
+      "focus": "不确定性和功率预算",
+      "action": "draft",
+      "engine": "crossref",
+      "query": "conformal prediction power data center thermal forecasting uncertainty sensor failure",
+      "received": 6,
+      "selected": []
+    },
+    {
+      "step": 4,
+      "focus": "热故障与观测器",
+      "action": "improve",
+      "engine": "arxiv",
+      "query": "(abs:\"sensor fault\" OR abs:\"sensor bias\") AND (abs:\"data center\" OR abs:GPU)",
+      "received": 1,
+      "selected": [
+        "https://arxiv.org/abs/2612.21472v2"
+      ]
+    },
+    {
+      "step": 5,
+      "focus": "不确定性和功率预算",
+      "action": "improve",
+      "engine": "arxiv",
+      "query": "(abs:\"adaptive conformal\" OR abs:\"prediction interval\") AND (abs:GPU OR abs:datacenter)",
+      "received": 6,
+      "selected": [
+        "https://arxiv.org/abs/2612.15332v1",
+        "https://arxiv.org/abs/2611.26527v1"
+      ]
+    },
+    {
+      "step": 6,
+      "focus": "分钟级功率预测",
+      "action": "improve",
+      "engine": "arxiv",
+      "query": "(ti:\"power forecasting\" OR ti:\"power and cooling\") AND abs:GPU",
+      "received": 4,
+      "selected": [
+        "https://arxiv.org/abs/2612.16954v2"
+      ]
+    },
+    {
+      "step": 7,
+      "focus": "热故障与观测器",
+      "action": "improve",
+      "engine": "crossref",
+      "query": "data center fault tolerant thermal management sensor isolation analytical redundancy",
+      "received": 6,
+      "selected": []
+    },
+    {
+      "step": 8,
+      "focus": "热故障与观测器",
+      "action": "improve",
+      "engine": "arxiv",
+      "query": "abs:\"thermal model\" AND abs:GPU AND abs:temperature",
+      "received": 4,
+      "selected": [
+        "https://arxiv.org/abs/2609.24343v1",
+        "https://arxiv.org/abs/2012.14790v1",
+        "https://arxiv.org/abs/2505.22469v1",
+        "https://arxiv.org/abs/2602.02540v2"
+      ]
+    },
+    {
+      "step": 9,
+      "focus": "分钟级功率预测",
+      "action": "improve",
+      "engine": "crossref",
+      "query": "GPU power forecasting MIT Supercloud minute scale adaptive conformal",
+      "received": 6,
+      "selected": []
+    },
+    {
+      "step": 10,
+      "focus": "不确定性和功率预算",
+      "action": "improve",
+      "engine": "crossref",
+      "query": "conformal prediction interval thermal power data center cooling forecasting ramp",
+      "received": 6,
+      "selected": []
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
+      "url": "https://arxiv.org/abs/2612.15332v1",
+      "year": "2026",
+      "abstract": "Accurate minute-scale forecasting of AI data-center power demand is important for cooling-system operation and grid coordination. Using GPU-level telemetry from the MIT Supercloud dataset, we show that 88% of the squared five-minute changes in aggregate GPU power arise from fluctuations within running jobs, motivating a bottom-up forecasting approach. We propose a bottom-up predictor-corrector (BUPC) framework that combines a quantile PatchTST with an adaptive cross channel corrector to forecast individual GPU power trajectories and aggregate demand. Using 30 days of telemetry and six held out test days, BUPC achieves mean absolute errors of 1.3% and 2.1% of average GPU load at 5- and 30-minute horizons, respectively. Compared with a Long Short-Term Memory (LSTM) baseline, BUPC reduces mean absolute scaled error (MASE) by 9.5% and 3.9% at these horizons and improves upon a zero-shot foundation model by 5.5% at 30 minutes. The forecasts are also evaluated using a simulated cooling plant, where improvements in GPU-load forecasting do not consistently translate into better cooling-power predictions. Adaptive conformal prediction intervals achieve approximately 90% aggregate coverage, although reliability deteriorates during synchronized GPU-power drops. These results demonstrate the potential and limitations of GPU level probabilistic forecasting for data-center power management.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2612.15332v1",
+      "relevance": 6,
+      "focus": "不确定性和功率预算"
+    },
+    {
+      "title": "Physics-Aware World Model and Grouped MPPI Control for Product Firing Quality in a Roller Kiln Physics Twin",
+      "url": "https://arxiv.org/abs/2612.21472v2",
+      "year": "2026",
+      "abstract": "Industrial roller kilns exhibit strong multi-zone coupling, large thermal inertia, and unobservable internal product states, so conventional zone-wise PID controllers tracking fixed gas setpoints cannot directly optimize product firing quality. We propose a closed-loop framework combining a lightweight physics-aware spatio-temporal world model with grouped Model Predictive Path Integral (MPPI) control, evaluated on a 20-zone mechanistic kiln physics twin. The world model (617,417 trainable parameters) integrates a structured physical transport attention bias, a multi-scale 800 s horizon (terminal RMSE 5.22 K), and a three-head bootstrap ensemble whose uncalibrated dispersion penalizes out-of-distribution rollouts. Using 28-dimensional grouped temporal splines, the controller steers the slab core temperature, estimated by a mismatched two-node Eulerian soft sensor, into [1237.94, 1267.94] K while penalizing thermal gradients, gas excursions, and control jitter. Across n = 10 independent seeds with common random numbers, WM-MPPI reaches 0.787 +/- 0.088 core-window occupancy (inner-margin band 0.613 +/- 0.096, zero over-firing) vs. 0.649 (gas PID), 0.718 (cascade PID), and 0.695 (LQ-MPC), and cuts gradient exceedance gap44 to 0.51 K*min (98.0%-99.5% reduction, aided by a conservative soft-sensor bias), with per-metric Holm-corrected Wilcoxon p_holm = 0.0059 (m = 3), zero gas violations, no significant energy difference detected (p_holm = 0.1934, shifts < 0.4%), and a shared 8/10 hard-constraint pass rate across all arms (two extreme fuel-drift seeds). Gradient bias calibration yields 0/3 gate support yet exposes a core-gradient-gas physical trade-off. On a 4 GB GPU (K = 256), P99 latency is 4.64 s end-to-end and 5.29-5.85 s under synchronized profiling (1.7x-2.2x margin in the 10 s cycle). All results are simulation-only and not plant-ready.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2612.21472v2",
+      "relevance": 4,
+      "focus": "热故障与观测器"
+    },
+    {
+      "title": "Thermal-Guided Ensemble Reinforcement Learning for Regime-Adaptive Short-Term GPU Power Forecasting in AI Data Centers",
+      "url": "https://arxiv.org/abs/2611.26527v1",
+      "year": "2026",
+      "abstract": "AI data centers (AIDCs) introduce bursty and regime-dependent load patterns, posing significant challenges for reliable energy management and predictive grid control. To address these challenges, this letter proposes a thermal-guided ensemble reinforcement learning framework for probabilistic AIDC load forecasting. A soft actor-critic (SAC) agent with a simplex-preserving policy adaptively weights LSTM, TCN, and Transformer predictors at every time step based on their realized errors. A thermal-guided neural correction estimates the ensemble residual, while a sensitivity-projection regularizer enforces the non-negative sensitivity of power to GPU utilization and temperature. The corrected ensemble output is further processed by a Bayesian probabilistic layer to produce predictive distributions and quantify forecasting uncertainty. Case studies on 1-second MIT Supercloud telemetry show that the proposed method reduces the normalized mean absolute error to about 1% across all computing regimes, compared with 4-11% for deep learning-based and ensemble learning benchmarks, and converges faster with narrower prediction intervals than a DRL ensemble without thermal guidance.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2611.26527v1",
+      "relevance": 4,
+      "focus": "不确定性和功率预算"
+    },
+    {
+      "title": "Beyond HBM-on-GPU: Thermal Design Envelope for 3D Volumetric DRAM-on-GPU Integration",
+      "url": "https://arxiv.org/abs/2609.24343v1",
+      "year": "2026",
+      "abstract": "The scaling of GPUs for AI and HPC workloads is increasingly constrained by the capacity, bandwidth, and thermal limits of both 2.5D HBM-GPU and direct-stacked 3D HBM-on-GPU integration. This work establishes the thermal design envelope for 3D volumetric DRAM-on-GPU integration, in which vertically oriented DRAM dies and interleaved cooling cavities reshape heat flow and memory interfacing above the GPU. Using a package-level thermal model anchored to a consistent HBM-on-GPU baseline and driven by a realistic reticle-scale non-uniform GPU power map, we quantify the key parameters governing thermal feasibility. Stack height is the dominant limiter of peak temperature, while cooling-cavity conductivity shifts the feasible region, and mold insertion and stack orientation further modulate thermal behavior. A distributed memory-controller and network-on-chip tier introduces only a moderate thermal penalty. Although die-level parallelism increases bandwidth, the reduction in simulated training time saturates once execution becomes compute-bound. These results define a bounded co-design space across bandwidth, capacity, and thermal constraints for 3D volumetric DRAM-on-GPU integration.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2609.24343v1",
+      "relevance": 4,
+      "focus": "热故障与观测器"
+    },
+    {
+      "title": "A Physics-Aware Framework for Short-Term GPU Power Forecasting of AI Data Centers",
+      "url": "https://doi.org/10.1145/3770855.3818033",
+      "year": "2026",
+      "abstract": "",
+      "source": "Crossref",
+      "identifier": "10.1145/3770855.3818033",
+      "relevance": 3,
+      "focus": "分钟级功率预测"
+    },
+    {
+      "title": "WindSage: An Agentic Sequential Expert Fusion Framework for Wind Power Forecasting under Extreme Weather",
+      "url": "https://arxiv.org/abs/2612.16954v2",
+      "year": "2026",
+      "abstract": "Accurate wind power forecasting under extreme weather is essential for reliable grid operation and informed dispatch decisions. The relative accuracy of forecasting models varies across weather contexts and forecast hours, making it difficult for a single model to maintain consistently accurate forecasts and motivating adaptive expert fusion. However, existing fusion methods often adapt model weights within predefined workflows, limiting autonomous control over the fusion process. To address this limitation, we introduce WindSage, an agentic framework that leverages multiple forecasting models as tool experts and formulates their fusion as a sequential decision-making task. WindSage adopts a two-stage learning approach grounded in numerical forecast supervision, without external teacher-generated decision demonstrations. The first stage establishes foundational tool-use capabilities by teaching a large language model to assign hourly fusion weights from historical power, meteorological information, and expert forecasts. The second stage iteratively refines the policy using the agent's own execution outcomes, learning autonomous fusion decisions that integrate state awareness, historical memory retrieval, and candidate review. Experiments across six wind power stations show that WindSage achieves average MAE and RMSE reductions of 6.66% and 5.40% relative to the best single expert, and 5.79% and 4.88% relative to the best agentic baseline, respectively. WindSage also achieves lower inference latency and peak GPU memory usage than all evaluated agentic baselines.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2612.16954v2",
+      "relevance": 3,
+      "focus": "分钟级功率预测"
+    },
+    {
+      "title": "Thermal Safety and Real-Time Predictability on Heterogeneous Embedded SoC Platforms",
+      "url": "https://arxiv.org/abs/2012.14790v1",
+      "year": "2020",
+      "abstract": "Recent embedded systems are designed with high-performance System-on-Chips (SoCs) to satisfy the computational needs of complex applications widely used in real life, such as airplane controllers, autonomous driving automobiles, medical devices, drones, and hand-held devices. Modern SoCs integrate multi-core CPUs and various types of accelerators including GPUs and DSPs. Uncontrolled heat dissipation is one of the main sources of interference that can adversely affect the reliability and real-time performance of safety-critical applications. The mechanisms currently available to protect SoCs from overheating, such as frequency throttling or core shutdown, may exacerbate the problem as they cause unpredictable delay and deadline misses. Dynamic changes in ambient temperature further increase the difficulty of solving this problem. This dissertation addresses the challenges caused by thermal interference in real-time mixed-criticality systems built with heterogeneous embedded SoC platforms. We propose a novel thermal-aware system framework with analytical timing and thermal models to guarantee safe execution of real-time tasks under the thermal constraints of a multi-core CPU/GPU integrated SoC. For mixed-criticality tasks, the proposed framework bounds the heat generation of the system at each criticality level and provides different levels of assurance against ambient temperature changes. In addition, we propose a data-driven thermal parameter estimation scheme that is directly applicable to MCSs built with commercial-off-the-shelf multi-core processors to obtain a precise thermal model without using special measurement instruments or access to proprietary information. The practicality and effectiveness of our solutions have been evaluated using real SoC platforms and our contributions will help develop systems with thermal safety and real-time predictability.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2012.14790v1",
+      "relevance": 3,
+      "focus": "热故障与观测器"
+    },
+    {
+      "title": "CPINN-ABPI: Physics-Informed Neural Networks for Accurate Power Estimation in MPSoCs",
+      "url": "https://arxiv.org/abs/2505.22469v1",
+      "year": "2025",
+      "abstract": "Efficient thermal and power management in modern multiprocessor systems-on-chip (MPSoCs) demands accurate power consumption estimation. One of the state-of-the-art approaches, Alternative Blind Power Identification (ABPI), theoretically eliminates the dependence on steady-state temperatures, addressing a major shortcoming of previous approaches. However, ABPI performance has remained unverified in actual hardware implementations. In this study, we conduct the first empirical validation of ABPI on commercial hardware using the NVIDIA Jetson Xavier AGX platform. Our findings reveal that, while ABPI provides computational efficiency and independence from steady-state temperature, it exhibits considerable accuracy deficiencies in real-world scenarios. To overcome these limitations, we introduce a novel approach that integrates Custom Physics-Informed Neural Networks (CPINNs) with the underlying thermal model of ABPI. Our approach employs a specialized loss function that harmonizes physical principles with data-driven learning, complemented by multi-objective genetic algorithm optimization to balance estimation accuracy and computational cost. In experimental validation, CPINN-ABPI achieves a reduction of 84.7\\% CPU and 73.9\\% GPU in the mean absolute error (MAE) relative to ABPI, with the weighted mean absolute percentage error (WMAPE) improving from 47\\%--81\\% to $\\sim$12\\%. The method maintains real-time performance with 195.3~$μ$s of inference time, with similar 85\\%--99\\% accuracy gains across heterogeneous SoCs.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2505.22469v1",
+      "relevance": 3,
+      "focus": "热故障与观测器"
+    },
+    {
+      "title": "CoolPath Tool: A Thermal Comfort Path Planning Tool for Urban Mobility",
+      "url": "https://arxiv.org/abs/2602.02540v2",
+      "year": "2026",
+      "abstract": "Extreme heat poses a growing challenge for active transportation in cities where conventional weather reporting (e.g. limited air temperature measurement for the whole city) fails to capture the large microclimate variations that pedestrians and cyclists experience. We present a novel walking and biking route planning tool (''CoolPath Tool'') that selects paths based on thermal comfort using the Universal Thermal Climate Index (UTCI) rather than just distance or travel time. This system combines high-resolution thermal modeling with real-time route mapping. We generate city-scale UTCI maps using GPU version of Solar and LongWave Environmental Irradiance Geometry (SOLWEIG) model, to account for urban features (buildings, trees,) and weather conditions. The urban features are pre-mapped using satellite data products and the routes are the roadways. For any given origin and destination, our tool calculates the average UTCI along each possible route and recommends the ''coolest'' route, i.e. the path with the lowest heat stress (often the most shaded or otherwise thermally comfortable), while still being reasonably direct. We demonstrate this in a case study for Austin, Texas. The approach identifies routes that significantly reduce pedestrians' heat exposure (often recommending routes with a much larger proportion of shade). Such thermally-informed route planning has important public well-being, and economic implications: by helping people avoid dangerous heat hotspots and sun-exposed areas, it can reduce the risk of heat-related illness and make walking or biking a safer choice even on hot days. This tool is part of the Austin Digital Twin efforts developed as part the UT-City CoLab needs. The work while demonstrated for Austin, TX is scalable, and transferrable to other cities globally.",
+      "source": "arXiv",
+      "identifier": "https://arxiv.org/abs/2602.02540v2",
+      "relevance": 3,
+      "focus": "热故障与观测器"
+    }
+  ]
+}
