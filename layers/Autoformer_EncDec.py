@@ -48,6 +48,7 @@ class series_decomp(nn.Module):
         self.moving_avg = moving_avg(kernel_size, stride=1)
 
     def forward(self, x):
+        # PI-DLinear paper Eq. (3): moving-average trend and additive remainder.
         moving_mean = self.moving_avg(x)
         res = x - moving_mean
         return res, moving_mean

@@ -411,9 +411,11 @@ def rc_physics_loss_from_observed_temps(
         dTg = _finite_difference_dt(tg_obs, dt=dt)
         dTm = _finite_difference_dt(tm_obs, dt=dt)
 
+    # PI-DLinear paper Eq. (10): split observed total power by alpha.
     Pg = alpha * p_pred
     Pm = (1.0 - alpha) * p_pred
 
+    # PI-DLinear paper Eqs. (7)-(8), (22), (25)-(30): thermal flows and node balances.
     q_ga = (tg_obs - Ta) / Rga
     q_ma = (tm_obs - Ta) / Rma
     q_gm = (tg_obs - tm_obs) / Rgm
@@ -436,6 +438,7 @@ def rc_physics_loss_from_observed_temps(
     else:
         time_weights = 1.0
 
+    # PI-DLinear paper Eq. (14): squared RC residual, scaled and time weighted here.
     L_thermal = torch.mean((r_g ** 2 + r_m ** 2) * time_weights)
 
     dr_g = r_g[:, 1:] - r_g[:, :-1]
@@ -527,6 +530,8 @@ def rc_physics_loss_second_order_autodiff(
     d2Tg_dt2 = d2Tg_dt2_norm * inv_ts2
     d2Tm_dt2 = d2Tm_dt2_norm * inv_ts2
 
+    # PI-DLinear paper Eq. (9) and Eqs. (31)-(34): differentiated GPU balance.
+    # The released implementation also differentiates the memory balance.
     dP_dt_phys_g = (Cg * d2Tg_dt2 + (1.0 / Rga + 1.0 / Rgm) * dTg_dt - (1.0 / Rgm) * dTm_dt) / alpha_g
     dP_dt_phys_m = (Cm * d2Tm_dt2 + (1.0 / Rma + 1.0 / Rgm) * dTm_dt - (1.0 / Rgm) * dTg_dt) / alpha_m
 
@@ -659,6 +664,7 @@ def compute_throttling_physics_loss(
     L_coupling = sign_violation.mean()
 
     # ----------------------------
+    # PI-DLinear paper Eq. (12), L_high.
     # 5) CONSTRAINT 2: High-util → discourage power increases
     # ----------------------------
     high_util_mask = (util_frac[:, :-1] > high_util_threshold).float()  # [B,H-1]
@@ -698,6 +704,7 @@ def compute_throttling_physics_loss(
         L_sustained_throttle = torch.tensor(0.0, device=p_pred.device)
 
     # ----------------------------
+    # PI-DLinear paper Eq. (12), L_stress.
     # 7) CONSTRAINT 4: High util + high temp → discourage power increases
     # ----------------------------
     high_temp_mask = (tg_obs[:, :-1] > high_temp_threshold).float()    # [B,H-1]
@@ -714,6 +721,7 @@ def compute_throttling_physics_loss(
     L_sustained_norm = L_sustained_throttle / p_scale2
     L_stress_norm = L_thermal_util_stress / p_scale2
 
+    # PI-DLinear paper Eq. (11): the code adds coupling and sustained-drop terms.
     L_throttle = (
         0.25 * L_coupling_norm +
         0.30 * L_high_util_norm +
@@ -869,6 +877,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     tm_obs=tm_obs,
                     rc_params=self.rc_params,
                     device=self.device,
+                    dt=dt,
                     use_time_weighting=getattr(self.args, 'use_time_weighting', True),
                 )
             
@@ -948,6 +957,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 outputs = raw_outputs[:, -self.args.pred_len:, f_dim:]
                 batch_y_target = batch_y[:, -self.args.pred_len:, f_dim:]
 
+                # PI-DLinear paper Eq. (14): MSE on the predicted power channel.
                 data_loss = criterion(outputs, batch_y_target)
                 
                 # Physics loss uses OBSERVED temperatures from batch_y_full
@@ -955,6 +965,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     outputs, batch_y_full, p_true=batch_y_target
                 )
 
+                # PI-DLinear paper Eq. (13): combine data, RC and throttling losses.
                 if self.adaptive_weights is not None:
                     lambda_u, lambda_r, lambda_rate, lambda_second = self.adaptive_weights()
                     loss = lambda_u * data_loss + lambda_r * L_thermal + lambda_rate * L_rate + lambda_second * L_second
@@ -1042,6 +1053,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 outputs = raw_outputs[:, -self.args.pred_len:, f_dim:]
                 batch_y_target = batch_y[:, -self.args.pred_len:, f_dim:].to(self.device)
 
+                # PI-DLinear paper Eq. (14): MSE on the predicted power channel.
                 data_loss = criterion(outputs, batch_y_target)
 
                 # Physics loss uses OBSERVED temperatures
@@ -1049,6 +1061,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     outputs, batch_y_full, p_true=batch_y_target
                 )
 
+                # PI-DLinear paper Eq. (13): combine data, RC and throttling losses.
                 if self.adaptive_weights is not None:
                     lambda_u, lambda_r, lambda_rate, lambda_second = self.adaptive_weights()
                     loss = lambda_u * data_loss + lambda_r * L_thermal + lambda_rate * L_rate + lambda_second * L_second
@@ -1096,6 +1109,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     loss.backward()
                     model_optim.step()
 
+                # PI-DLinear paper Sec. 2.3.3: log-weight gradient ascent with clipping.
                 if self.weight_optim is not None:
                     with torch.no_grad():
                         for p in self.adaptive_weights.parameters():

@@ -56,6 +56,7 @@ class Model(nn.Module):
         seasonal_init, trend_init = self.decompsition(x)
         seasonal_init, trend_init = seasonal_init.permute(
             0, 2, 1), trend_init.permute(0, 2, 1)
+        # PI-DLinear paper Eqs. (4)-(5): project each branch along the time axis.
         if self.individual:
             seasonal_output = torch.zeros([seasonal_init.size(0), seasonal_init.size(1), self.pred_len],
                                           dtype=seasonal_init.dtype).to(seasonal_init.device)
@@ -69,6 +70,7 @@ class Model(nn.Module):
         else:
             seasonal_output = self.Linear_Seasonal(seasonal_init)
             trend_output = self.Linear_Trend(trend_init)
+        # PI-DLinear paper Eq. (6): add the two forecasts before target selection.
         x = seasonal_output + trend_output
         return x.permute(0, 2, 1)
 
