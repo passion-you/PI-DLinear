@@ -61,7 +61,7 @@ def run_case(output, name, epochs):
     env = dict(os.environ, OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", PYTHONUTF8="1",
                TMP=scratch, TEMP=scratch, TMPDIR=scratch)
     path = output / f"{name}.log"
-    print(f"Running {name} … {path}", flush=True)
+    print(f"Training {name:<11} | CPU | up to {epochs} epochs | log: {path.name}", flush=True)
     with path.open("w", encoding="utf-8", newline="\n") as log:
         # Keep the evidence portable by stripping host paths from the command line.
         log.write("$ python -u run.py " + " ".join(args[3:]) + "\n")
@@ -80,10 +80,13 @@ def plot_case(output):
         actual = np.load(folder / "true.npy")
         metrics = np.load(folder / "metrics.npy")
         arrays[name] = (preds, actual)
-        print(f"{name}: test={preds.shape}, MAE={metrics[0]:.4f} W, "
-              f"MSE={metrics[1]:.4f} W², RMSE={metrics[2]:.4f} W", flush=True)
+        if len(arrays) == 1:
+            print(f"\nTest tensor: {preds.shape}  (windows, forecast steps, channels)")
+            print(f"{'Model':<16}{'MAE (W)':>14}{'MSE (W^2)':>18}{'RMSE (W)':>16}")
+        print(f"{name:<16}{metrics[0]:>14.4f}{metrics[1]:>18.2f}{metrics[2]:>16.4f}", flush=True)
     truth = arrays["DLinear"][1]
     np.testing.assert_array_equal(truth, arrays["PI-DLinear"][1])
+    print("PASS  Both models evaluated on identical ground truth.", flush=True)
     # Display two fixed lead times across all held-out forecast windows.
     fig, axes = plt.subplots(nrows=2, figsize=(11, 6.5), sharex=True, layout="constrained")
     for ax, lead in zip(axes, (1, 20), strict=True):
@@ -98,6 +101,7 @@ def plot_case(output):
     fig.suptitle("MIT1 · one-week subset · held-out test forecasts", weight="bold")
     fig.savefig(output / "forecast.png", dpi=180)
     plt.close(fig)
+    print("Saved forecast.png and results_2/ prediction arrays.", flush=True)
 
 
 def main():
@@ -114,7 +118,8 @@ def main():
     data.mkdir()
     (output / "tmp").mkdir()
     start, end, digest = prepare_slice(data / "MIT1_course.csv")
-    print(f"MIT1 real data | {ROWS} rows | {start} to {end} | sha256={digest}", flush=True)
+    print(f"MIT1 | {ROWS:,} minutes | {start} to {end}")
+    print(f"Slice SHA-256: {digest}", flush=True)
     for name in ("DLinear", "PI-DLinear"):
         run_case(output, name, args.epochs)
     plot_case(output)
