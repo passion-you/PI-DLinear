@@ -1,0 +1,36 @@
+{
+  "python": "3.12.14",
+  "pytorch": "2.8.0+cpu",
+  "interval_seconds": 60,
+  "epoch_limit": 5,
+  "seed": 2021,
+  "test_windows": 749,
+  "start": "2021-02-08 17:12",
+  "end": "2021-02-15 17:11",
+  "input_rows": 10080,
+  "slice_sha256": "96f9bab4fbf82b5885c503d67616f0b9ad309571a2bb69833bd0b368b50419d9",
+  "metrics": {
+    "DLinear": {
+      "mae_w": 674.2955322265625,
+      "mse_w2": 812739.375,
+      "rmse_w": 901.5205688476562,
+      "test_shape": [
+        749,
+        20,
+        1
+      ],
+      "epochs_completed": 5
+    },
+    "PI-DLinear": {
+      "mae_w": 712.7770385742188,
+      "mse_w2": 895841.25,
+      "rmse_w": 946.4888916015625,
+      "test_shape": [
+        749,
+        20,
+        1
+      ],
+      "epochs_completed": 4
+    }
+  }
+}

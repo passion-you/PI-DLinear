@@ -1,5 +1,7 @@
 # PI-DLinear: A Physics-Aware Framework for Short-Term GPU Power Forecasting of AI Data Centers
 
+**课程复现** · [课程报告 report.md](report.md) · [相关工作检索 Agent 进展综述](agent_progress.md)
+
 Official code for the KDD 2026 paper
 **"A Physics-Aware Framework for Short-Term GPU Power Forecasting of AI Data Centers"**
 by Mohammad AlShaikh Saleh, Sanjay Chawla, Sertac Bayhan, Haitham Abu-Rub, and Ali Ghrayeb.

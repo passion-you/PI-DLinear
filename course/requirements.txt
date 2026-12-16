@@ -1,0 +1,19 @@
+# Install the CPU or CUDA PyTorch build first. The course run used torch 2.8.0+cpu.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.18.1
+scikit-learn==1.6.1
+matplotlib==3.9.4
+tqdm==4.67.1
+wandb==0.26.1
+einops==0.8.2
+reformer-pytorch==1.4.4
+local-attention==1.9.15
+product-key-memory==0.2.11
+sympy==1.14.0
+statsmodels==0.14.5
+sktime==0.38.5
+torch-geometric==2.6.1
+networkx
+PyWavelets==1.8.0
+patool==4.1.0
