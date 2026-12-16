@@ -4,6 +4,7 @@ import argparse
 import csv
 from datetime import datetime, timedelta
 import hashlib
+import io
 import os
 from pathlib import Path
 import subprocess
@@ -15,7 +16,7 @@ ROWS = 10080
 MODEL_IDS = {"DLinear": "base", "PI-DLinear": "pi"}
 
 
-def prepare_slice(target):
+def slice_csv():
     """Use the first complete one-week span and keep the upstream CSV format."""
     with TRACE.open(newline="", encoding="utf-8-sig") as source:
         reader = csv.reader(source)
@@ -32,11 +33,17 @@ def prepare_slice(target):
                 break
     if len(block) != ROWS:
         raise ValueError(f"No uninterrupted span of {ROWS} minutes in {TRACE}")
-    with target.open("w", newline="", encoding="utf-8") as output:
-        writer = csv.writer(output, lineterminator="\n")
-        writer.writerow(header)
-        writer.writerows(block)
-    return block[0][0], block[-1][0], hashlib.sha256(target.read_bytes()).hexdigest()
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(header)
+    writer.writerows(block)
+    return block[0][0], block[-1][0], output.getvalue().encode("utf-8")
+
+
+def prepare_slice(target):
+    start, end, data = slice_csv()
+    target.write_bytes(data)
+    return start, end, hashlib.sha256(data).hexdigest()
 
 
 def run_case(output, name, epochs):
