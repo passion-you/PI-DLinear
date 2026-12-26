@@ -1,0 +1,204 @@
+{
+  "counts": {
+    "forecast": 3,
+    "excluded": 3,
+    "adjacent": 3
+  },
+  "received": 51,
+  "candidates": [
+    {
+      "id": "R01",
+      "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
+      "url": "https://arxiv.org/abs/2612.15332v1",
+      "step": 5,
+      "group": "forecast",
+      "reason": "题名共现 Data-Center、Power、Forecasting",
+      "has_abstract": true,
+      "reviewed": true,
+      "hits": {
+        "interval": {
+          "field": "abstract",
+          "start": 1123,
+          "end": 1143,
+          "term": "conformal prediction"
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "title": "Physics-Aware World Model and Grouped MPPI Control for Product Firing Quality in a Roller Kiln Physics Twin",
+      "url": "https://arxiv.org/abs/2612.21472v2",
+      "step": 4,
+      "group": "excluded",
+      "reason": "未满足场景与任务共现规则，GPU 可能只用于计算",
+      "has_abstract": true,
+      "reviewed": false,
+      "hits": {}
+    },
+    {
+      "id": "R03",
+      "title": "Thermal-Guided Ensemble Reinforcement Learning for Regime-Adaptive Short-Term GPU Power Forecasting in AI Data Centers",
+      "url": "https://arxiv.org/abs/2611.26527v1",
+      "step": 5,
+      "group": "forecast",
+      "reason": "题名共现 GPU、Power、Forecasting",
+      "has_abstract": true,
+      "reviewed": true,
+      "hits": {
+        "interval": {
+          "field": "abstract",
+          "start": 1121,
+          "end": 1141,
+          "term": "prediction intervals"
+        },
+        "thermal": {
+          "field": "title",
+          "start": 0,
+          "end": 14,
+          "term": "Thermal-Guided"
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Beyond HBM-on-GPU: Thermal Design Envelope for 3D Volumetric DRAM-on-GPU Integration",
+      "url": "https://arxiv.org/abs/2609.24343v1",
+      "step": 8,
+      "group": "adjacent",
+      "reason": "题名指向芯片热或功率研究，未定位目标预测或控制任务",
+      "has_abstract": true,
+      "reviewed": false,
+      "hits": {}
+    },
+    {
+      "id": "R05",
+      "title": "A Physics-Aware Framework for Short-Term GPU Power Forecasting of AI Data Centers",
+      "url": "https://doi.org/10.1145/3770855.3818033",
+      "step": 1,
+      "group": "forecast",
+      "reason": "题名共现 GPU、Power、Forecasting",
+      "has_abstract": false,
+      "reviewed": true,
+      "hits": {}
+    },
+    {
+      "id": "R06",
+      "title": "WindSage: An Agentic Sequential Expert Fusion Framework for Wind Power Forecasting under Extreme Weather",
+      "url": "https://arxiv.org/abs/2612.16954v2",
+      "step": 6,
+      "group": "excluded",
+      "reason": "未满足场景与任务共现规则，GPU 可能只用于计算",
+      "has_abstract": true,
+      "reviewed": false,
+      "hits": {}
+    },
+    {
+      "id": "R07",
+      "title": "Thermal Safety and Real-Time Predictability on Heterogeneous Embedded SoC Platforms",
+      "url": "https://arxiv.org/abs/2012.14790v1",
+      "step": 8,
+      "group": "adjacent",
+      "reason": "题名指向芯片热或功率研究，未定位目标预测或控制任务",
+      "has_abstract": true,
+      "reviewed": false,
+      "hits": {}
+    },
+    {
+      "id": "R08",
+      "title": "CPINN-ABPI: Physics-Informed Neural Networks for Accurate Power Estimation in MPSoCs",
+      "url": "https://arxiv.org/abs/2505.22469v1",
+      "step": 8,
+      "group": "adjacent",
+      "reason": "题名指向芯片热或功率研究，未定位目标预测或控制任务",
+      "has_abstract": true,
+      "reviewed": false,
+      "hits": {}
+    },
+    {
+      "id": "R09",
+      "title": "CoolPath Tool: A Thermal Comfort Path Planning Tool for Urban Mobility",
+      "url": "https://arxiv.org/abs/2602.02540v2",
+      "step": 8,
+      "group": "excluded",
+      "reason": "未满足场景与任务共现规则，GPU 可能只用于计算",
+      "has_abstract": true,
+      "reviewed": false,
+      "hits": {}
+    }
+  ],
+  "decisions": [
+    {
+      "idea": "只给 GPU 功率预测增加区间",
+      "requires": [
+        "interval"
+      ],
+      "sources": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "idea": "只把热引导和区间预测组合",
+      "requires": [
+        "interval",
+        "thermal"
+      ],
+      "sources": [
+        "R03"
+      ]
+    },
+    {
+      "idea": "只用多假设识别温度传感器异常",
+      "requires": [
+        "fault",
+        "multiple"
+      ],
+      "sources": []
+    },
+    {
+      "idea": "在多种故障解释下计算共享功率增量并定位限制来源",
+      "requires": [
+        "binding",
+        "budget",
+        "fault",
+        "increment",
+        "multiple"
+      ],
+      "sources": []
+    }
+  ],
+  "next_queries": [
+    {
+      "feature": "nodes",
+      "query": "GPU data center \"GPU memory\" \"thermal model\" \"two-node\""
+    },
+    {
+      "feature": "fault",
+      "query": "GPU data center \"temperature sensor\" \"fault isolation\""
+    },
+    {
+      "feature": "multiple",
+      "query": "GPU data center \"sensor bias\" \"set membership\" \"fault tolerant control\""
+    },
+    {
+      "feature": "meter",
+      "query": "GPU data center \"power distribution unit\" \"thermal model\" \"sensor bias\""
+    },
+    {
+      "feature": "budget",
+      "query": "GPU data center \"power budget\" \"temperature sensor\" \"robust control\""
+    },
+    {
+      "feature": "increment",
+      "query": "GPU data center \"thermal constraints\" \"power allocation\" \"common increment\""
+    },
+    {
+      "feature": "binding",
+      "query": "GPU data center \"power budget\" \"binding constraint\" \"temperature\""
+    }
+  ],
+  "analysis_date": "2026-12-26",
+  "source_date": "2026-12-17",
+  "replay": true,
+  "source_json_sha256": "758b16dc6c9885e6a14ce61f4850367707247352b6cc0cf15c0772f39b3c461c"
+}
