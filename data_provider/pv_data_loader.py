@@ -88,7 +88,7 @@ class Dataset_PV_Custom(Dataset):
         return df_raw[df_raw['site_id'].isin(target_sites)].reset_index(drop=True)
 
     def _read_data(self):
-        # PI-DLinear paper Eq. (19): MIT1 CSV columns encode u_g, u_m, T_g, T_m, P.
+        # PI-DLinear 式 (19)。MIT1 按 GPU/显存利用率、两路温度和总功率排列。
         df_raw = pd.read_csv(self.data_path)
 
         if 'date' not in df_raw.columns and 'minute' in df_raw.columns:
@@ -178,7 +178,7 @@ class Dataset_PV_Custom(Dataset):
             self.valid_indices = None
 
     def __getitem__(self, index):
-        # PI-DLinear paper Eqs. (1)-(2), (18)-(20): host history and target horizon.
+        # PI-DLinear 式 (1)、(18)–(19)。seq_y 含标签上下文，末 H 行才是待预测时段。
         base = int(self.valid_indices[index]) if self.valid_indices is not None else index
         s_begin = base
         s_end = s_begin + self.seq_len

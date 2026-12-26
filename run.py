@@ -111,7 +111,11 @@ if __name__ == '__main__':
     parser.add_argument('--physics_lambda', type=float, default=0.1,
                         help='Weight for physics loss (thermal + rate)')
     parser.add_argument('--physics_dt', type=float, default=1.0,
-                        help='Time step for finite differences (minutes)')
+                        help='Sample period in seconds for the RC model (60 for MIT1)')
+    parser.add_argument('--legacy_second_dt', action='store_true',
+                        help='Ablation only: keep the upstream one-second default for Eq. (9)')
+    parser.add_argument('--course_short_paths', action='store_true',
+                        help='Short output directory names for isolated course runs on Windows')
     parser.add_argument('--use_autodiff_physics', type=str2bool, default=False,
                         help='Use autodiff for second-order physics constraint')
     parser.add_argument('--learn_rc', type=str2bool, default=False,
@@ -276,6 +280,12 @@ if __name__ == '__main__':
 
     exp_name = f'dBG_{args.dBG}_{args.data}'
 
+    def output_name(setting, iteration):
+        if args.course_short_paths:
+            tag = "legacy" if args.legacy_second_dt else "standard"
+            return f"course_{args.model_id}_{args.model}_{args.data}_{args.seq_len}_{args.pred_len}_{tag}_{iteration}"
+        return setting
+
     def maybe_init_wandb():
         if args.use_wandb:
             return wandb.init(project=exp_name, config=vars(args), reinit=True)
@@ -310,6 +320,7 @@ if __name__ == '__main__':
                 args.distil,
                 args.des, ii)
 
+            setting = output_name(setting, ii)
             maybe_init_wandb()
             print('>>>>>>>start training : {}>>>>>>>>>>>>>>>>>>>>>>>>>>'.format(setting))
             exp.train(setting)
@@ -346,6 +357,7 @@ if __name__ == '__main__':
             args.distil,
             args.des, ii)
 
+        setting = output_name(setting, ii)
         maybe_init_wandb()
         print('>>>>>>>testing : {}<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting))
         exp.test(setting, test=1)

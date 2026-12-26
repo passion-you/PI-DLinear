@@ -46,7 +46,7 @@ def prepare_slice(target):
     return start, end, hashlib.sha256(data).hexdigest()
 
 
-def run_case(output, name, epochs):
+def run_case(output, name, epochs, *, legacy_second_dt=False):
     args = [
         sys.executable, "-u", str(ROOT / "run.py"),
         "--task_name", "long_term_forecast", "--is_training", "1",
@@ -56,7 +56,7 @@ def run_case(output, name, epochs):
         "--seq_len", "240", "--label_len", "48", "--pred_len", "20",
         "--enc_in", "5", "--dec_in", "5", "--c_out", "1",
         "--gpu_type", "cpu", "--num_workers", "0", "--batch_size", "64",
-        "--train_epochs", str(epochs), "--itr", "1", "--inverse",
+        "--train_epochs", str(epochs), "--itr", "1", "--inverse", "--course_short_paths",
     ]
     if name == "PI-DLinear":
         args += [
@@ -64,6 +64,10 @@ def run_case(output, name, epochs):
             "--physics_dt", "60", "--physics_lambda", "0.0025", "--init_lambda_r", "0.01",
             "--throttle_lambda", "0.1",
         ]
+    if legacy_second_dt:
+        if name != "PI-DLinear":
+            raise ValueError("Only PI-DLinear has a second-order physics loss")
+        args.append("--legacy_second_dt")
     scratch = str(output / "tmp")
     env = dict(os.environ, OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", PYTHONUTF8="1",
                TMP=scratch, TEMP=scratch, TMPDIR=scratch)

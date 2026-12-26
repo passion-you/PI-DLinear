@@ -411,11 +411,11 @@ def rc_physics_loss_from_observed_temps(
         dTg = _finite_difference_dt(tg_obs, dt=dt)
         dTm = _finite_difference_dt(tm_obs, dt=dt)
 
-    # PI-DLinear paper Eq. (10): split observed total power by alpha.
+    # PI-DLinear 式 (10)。由预测总功率按 α 和 1−α 分配 GPU、显存功率。
     Pg = alpha * p_pred
     Pm = (1.0 - alpha) * p_pred
 
-    # PI-DLinear paper Eqs. (7)-(8), (22), (25)-(30): thermal flows and node balances.
+    # PI-DLinear 式 (7)–(8)、(22)、(25)–(30)。q_gm 是 GPU 向显存传热，两个节点符号相反。
     q_ga = (tg_obs - Ta) / Rga
     q_ma = (tm_obs - Ta) / Rma
     q_gm = (tg_obs - tm_obs) / Rgm
@@ -438,7 +438,7 @@ def rc_physics_loss_from_observed_temps(
     else:
         time_weights = 1.0
 
-    # PI-DLinear paper Eq. (14): squared RC residual, scaled and time weighted here.
+    # PI-DLinear 式 (14)。两个节点的归一化残差平方相加，发布代码另有时间权重。
     L_thermal = torch.mean((r_g ** 2 + r_m ** 2) * time_weights)
 
     dr_g = r_g[:, 1:] - r_g[:, :-1]
@@ -482,7 +482,7 @@ def rc_physics_loss_second_order_autodiff(
         p_pred: [B, H] or [B, H, 1] predicted power over the horizon (H = pred_len).
         tg_obs: [B, H] observed GPU temperatures aligned to the same horizon.
         tm_obs: [B, H] observed MEM temperatures aligned to the same horizon.
-        dt:     physical timestep between samples (e.g., minutes). Used to scale from
+        dt:     physical timestep between samples in seconds. Used to scale from
                 normalized time t∈[0,1] to physical time.
 
     Returns:
@@ -530,7 +530,7 @@ def rc_physics_loss_second_order_autodiff(
     d2Tg_dt2 = d2Tg_dt2_norm * inv_ts2
     d2Tm_dt2 = d2Tm_dt2_norm * inv_ts2
 
-    # PI-DLinear paper Eq. (9) and Eqs. (31)-(34): differentiated GPU balance.
+    # PI-DLinear 式 (9)、(31)–(34)。对功率平衡式求导，比较物理变化率和预测变化率。
     # The released implementation also differentiates the memory balance.
     dP_dt_phys_g = (Cg * d2Tg_dt2 + (1.0 / Rga + 1.0 / Rgm) * dTg_dt - (1.0 / Rgm) * dTm_dt) / alpha_g
     dP_dt_phys_m = (Cm * d2Tm_dt2 + (1.0 / Rma + 1.0 / Rgm) * dTm_dt - (1.0 / Rgm) * dTg_dt) / alpha_m
@@ -664,7 +664,7 @@ def compute_throttling_physics_loss(
     L_coupling = sign_violation.mean()
 
     # ----------------------------
-    # PI-DLinear paper Eq. (12), L_high.
+    # PI-DLinear 式 (12) 的 L_high。高利用率时只惩罚预测功率正增量。
     # 5) CONSTRAINT 2: High-util → discourage power increases
     # ----------------------------
     high_util_mask = (util_frac[:, :-1] > high_util_threshold).float()  # [B,H-1]
@@ -704,7 +704,7 @@ def compute_throttling_physics_loss(
         L_sustained_throttle = torch.tensor(0.0, device=p_pred.device)
 
     # ----------------------------
-    # PI-DLinear paper Eq. (12), L_stress.
+    # PI-DLinear 式 (12) 的 L_stress。温度和利用率同时过阈值才触发该项。
     # 7) CONSTRAINT 4: High util + high temp → discourage power increases
     # ----------------------------
     high_temp_mask = (tg_obs[:, :-1] > high_temp_threshold).float()    # [B,H-1]
@@ -721,7 +721,7 @@ def compute_throttling_physics_loss(
     L_sustained_norm = L_sustained_throttle / p_scale2
     L_stress_norm = L_thermal_util_stress / p_scale2
 
-    # PI-DLinear paper Eq. (11): the code adds coupling and sustained-drop terms.
+    # PI-DLinear 式 (11)。发布代码在两项约束之外还加入耦合项和持续负载项。
     L_throttle = (
         0.25 * L_coupling_norm +
         0.30 * L_high_util_norm +
@@ -797,7 +797,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
         return model_optim
 
     def _select_criterion(self):
-        criterion = nn.MSELoss()
+        criterion = nn.MSELoss()  # PI-DLinear 式 (3)。对样本与预测步一起取平方误差均值。
         return criterion
 
     def _ensure_phys_norm(self, dataset):
@@ -877,7 +877,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     tm_obs=tm_obs,
                     rc_params=self.rc_params,
                     device=self.device,
-                    dt=dt,
+                    dt=1.0 if getattr(self.args, 'legacy_second_dt', False) else dt,
                     use_time_weighting=getattr(self.args, 'use_time_weighting', True),
                 )
             
@@ -957,7 +957,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 outputs = raw_outputs[:, -self.args.pred_len:, f_dim:]
                 batch_y_target = batch_y[:, -self.args.pred_len:, f_dim:]
 
-                # PI-DLinear paper Eq. (14): MSE on the predicted power channel.
+                # PI-DLinear 式 (3)、(14)。只用 MS 任务的功率通道计算预测均方误差。
                 data_loss = criterion(outputs, batch_y_target)
                 
                 # Physics loss uses OBSERVED temperatures from batch_y_full
@@ -965,7 +965,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     outputs, batch_y_full, p_true=batch_y_target
                 )
 
-                # PI-DLinear paper Eq. (13): combine data, RC and throttling losses.
+                # PI-DLinear 式 (13)。验证时也计入热残差和节流项，保持与训练口径一致。
                 if self.adaptive_weights is not None:
                     lambda_u, lambda_r, lambda_rate, lambda_second = self.adaptive_weights()
                     loss = lambda_u * data_loss + lambda_r * L_thermal + lambda_rate * L_rate + lambda_second * L_second
@@ -1053,7 +1053,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                 outputs = raw_outputs[:, -self.args.pred_len:, f_dim:]
                 batch_y_target = batch_y[:, -self.args.pred_len:, f_dim:].to(self.device)
 
-                # PI-DLinear paper Eq. (14): MSE on the predicted power channel.
+                # PI-DLinear 式 (3)、(14)。只用 MS 任务的功率通道计算预测均方误差。
                 data_loss = criterion(outputs, batch_y_target)
 
                 # Physics loss uses OBSERVED temperatures
@@ -1061,7 +1061,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     outputs, batch_y_full, p_true=batch_y_target
                 )
 
-                # PI-DLinear paper Eq. (13): combine data, RC and throttling losses.
+                # PI-DLinear 式 (13)。热损失分项加权，节流项在下方另加固定系数。
                 if self.adaptive_weights is not None:
                     lambda_u, lambda_r, lambda_rate, lambda_second = self.adaptive_weights()
                     loss = lambda_u * data_loss + lambda_r * L_thermal + lambda_rate * L_rate + lambda_second * L_second
@@ -1109,7 +1109,7 @@ class Exp_Long_Term_Forecast(Exp_Basic):
                     loss.backward()
                     model_optim.step()
 
-                # PI-DLinear paper Sec. 2.3.3: log-weight gradient ascent with clipping.
+                # 论文 §2.3.3。翻转权重梯度实现对数空间上升，再裁剪到设定边界。
                 if self.weight_optim is not None:
                     with torch.no_grad():
                         for p in self.adaptive_weights.parameters():

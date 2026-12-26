@@ -1,0 +1,149 @@
+{
+  "history": 240,
+  "horizon": 20,
+  "seed": 2021,
+  "epoch_limit": 5,
+  "split": [
+    0.7,
+    0.2,
+    0.1
+  ],
+  "drop_rule": "lead 1 < 0.85 * last observed W",
+  "weeks": [
+    {
+      "start": "08/02/2021 17:12",
+      "end": "15/02/2021 17:11",
+      "sha256": "96f9bab4fbf82b5885c503d67616f0b9ad309571a2bb69833bd0b368b50419d9",
+      "test_windows": 749,
+      "first_target": "15/02/2021 4:24",
+      "last_target": "15/02/2021 16:52",
+      "drops": 0,
+      "models": {
+        "DLinear": {
+          "mae_w": 674.2955109416722,
+          "rmse_w": 901.5205723508496,
+          "mae_first_w": 584.0141960113484,
+          "mae_first_drop_w": null,
+          "hits": 0,
+          "false_alarms": 0
+        },
+        "PI-1s": {
+          "mae_w": 712.7764933974466,
+          "rmse_w": 946.4888720340169,
+          "mae_first_w": 646.855123237233,
+          "mae_first_drop_w": null,
+          "hits": 0,
+          "false_alarms": 0
+        },
+        "PI-60s": {
+          "mae_w": 712.7770468697847,
+          "rmse_w": 946.4889293692178,
+          "mae_first_w": 646.8577712992324,
+          "mae_first_drop_w": null,
+          "hits": 0,
+          "false_alarms": 0
+        },
+        "Persistence": {
+          "mae_w": 697.6448960083445,
+          "rmse_w": 928.457036642474,
+          "mae_first_w": 431.3399329852303,
+          "mae_first_drop_w": null,
+          "hits": 0,
+          "false_alarms": 0
+        }
+      }
+    },
+    {
+      "start": "15/02/2021 17:12",
+      "end": "22/02/2021 17:11",
+      "sha256": "92f3b96a4f4192d7153385cf11764ad7bfafa9d873cf20b9964ea34e06414b26",
+      "test_windows": 749,
+      "first_target": "22/02/2021 4:24",
+      "last_target": "22/02/2021 16:52",
+      "drops": 30,
+      "models": {
+        "DLinear": {
+          "mae_w": 1223.1158347849216,
+          "rmse_w": 1553.7010482235949,
+          "mae_first_w": 1144.031415585364,
+          "mae_first_drop_w": 2272.6461588541665,
+          "hits": 4,
+          "false_alarms": 8
+        },
+        "PI-1s": {
+          "mae_w": 1293.6360696423355,
+          "rmse_w": 1650.2891452663587,
+          "mae_first_w": 1223.4751217769526,
+          "mae_first_drop_w": 2120.542057291667,
+          "hits": 4,
+          "false_alarms": 23
+        },
+        "PI-60s": {
+          "mae_w": 1293.6370381863317,
+          "rmse_w": 1650.2901220692906,
+          "mae_first_w": 1223.4786707797898,
+          "mae_first_drop_w": 2120.5511067708335,
+          "hits": 4,
+          "false_alarms": 23
+        },
+        "Persistence": {
+          "mae_w": 1516.5491150783334,
+          "rmse_w": 1966.9097169508373,
+          "mae_first_w": 1234.755241580858,
+          "mae_first_drop_w": 3665.0874230208333,
+          "hits": 0,
+          "false_alarms": 0
+        }
+      }
+    },
+    {
+      "start": "22/02/2021 17:12",
+      "end": "01/03/2021 17:11",
+      "sha256": "bf99f569f412041fbe824738ed566c68d2c1f27ef831f23a60a28a37bd893342",
+      "test_windows": 749,
+      "first_target": "01/03/2021 4:24",
+      "last_target": "01/03/2021 16:52",
+      "drops": 3,
+      "models": {
+        "DLinear": {
+          "mae_w": 903.7102085332526,
+          "rmse_w": 1459.4752371785987,
+          "mae_first_w": 756.6695007405708,
+          "mae_first_drop_w": 6858.162109375,
+          "hits": 0,
+          "false_alarms": 0
+        },
+        "PI-1s": {
+          "mae_w": 997.5282283930658,
+          "rmse_w": 1560.5944482895432,
+          "mae_first_w": 901.5813558703271,
+          "mae_first_drop_w": 7226.782552083333,
+          "hits": 0,
+          "false_alarms": 0
+        },
+        "PI-60s": {
+          "mae_w": 997.5284577353137,
+          "rmse_w": 1560.594763754,
+          "mae_first_w": 901.5760467081108,
+          "mae_first_drop_w": 7226.791666666667,
+          "hits": 0,
+          "false_alarms": 0
+        },
+        "Persistence": {
+          "mae_w": 754.848394226573,
+          "rmse_w": 1384.4650004500877,
+          "mae_first_w": 326.34360022237973,
+          "mae_first_drop_w": 4359.702158125,
+          "hits": 0,
+          "false_alarms": 0
+        }
+      }
+    }
+  ],
+  "mean_mae_w": {
+    "DLinear": 933.7071847532821,
+    "PI-1s": 1001.3135971442825,
+    "PI-60s": 1001.3141809304767,
+    "Persistence": 989.6808017710837
+  }
+}
