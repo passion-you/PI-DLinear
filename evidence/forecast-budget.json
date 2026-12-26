@@ -1,0 +1,7128 @@
+{
+  "source_sha256": "96f9bab4fbf82b5885c503d67616f0b9ad309571a2bb69833bd0b368b50419d9",
+  "forecast_file_sha256": "5f2eda7c0887d935945e16beaba293f929535058acc5e9169bcbe5de7102c4bf",
+  "forecast_rows_zero_based": [
+    0,
+    24,
+    48,
+    72,
+    96,
+    120,
+    144,
+    168,
+    192,
+    216,
+    240,
+    264,
+    288,
+    312,
+    336,
+    360,
+    384,
+    408,
+    432,
+    456,
+    480,
+    504,
+    528,
+    552,
+    576,
+    600,
+    624,
+    648,
+    672,
+    696,
+    720,
+    744
+  ],
+  "temperature_limits_c": [
+    50.40561778,
+    49.940580332500005
+  ],
+  "power_cap_w": 23887.54248599999,
+  "maximum_increment_w": 5000.0,
+  "reserve": {
+    "quantile": 0.9,
+    "minimum_completed_blocks": 5,
+    "stride": 20,
+    "warmup_action": "freeze"
+  },
+  "scope": "Simulated grants over PI-DLinear paths, no PDU or hardware control.",
+  "cases": {
+    "unaltered": {
+      "trials": 32,
+      "baseline_infeasible": 0,
+      "ambiguous": 30,
+      "shared_binding": {
+        "increment": 31,
+        "unavailable": 1
+      },
+      "after_warmup": 27,
+      "protected_binding": {
+        "warmup": 5,
+        "power": 12,
+        "increment": 14,
+        "unavailable": 1
+      },
+      "nominal": {
+        "mean_grant_w": 5000.0,
+        "zero_grants": 0,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 8,
+        "post_warmup_over_budget": 6,
+        "post_warmup_mean_grant_w": 5000.0,
+        "mean_excess_w": 82.94176350000225
+      },
+      "shared": {
+        "mean_grant_w": 4843.75,
+        "zero_grants": 1,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 8,
+        "post_warmup_over_budget": 6,
+        "post_warmup_mean_grant_w": 4814.814814814815,
+        "mean_excess_w": 82.94176350000225
+      },
+      "guarded_single": {
+        "mean_grant_w": 4101.233943531246,
+        "zero_grants": 5,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 5,
+        "post_warmup_over_budget": 5,
+        "post_warmup_mean_grant_w": 4860.721710851847,
+        "mean_excess_w": 58.979343039063565
+      },
+      "protected": {
+        "mean_grant_w": 3957.11692340234,
+        "zero_grants": 6,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 5,
+        "post_warmup_over_budget": 5,
+        "post_warmup_mean_grant_w": 4689.9163536620335,
+        "mean_excess_w": 58.979343039063565
+      },
+      "freeze": {
+        "mean_grant_w": 0.0,
+        "zero_grants": 32,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 0,
+        "post_warmup_over_budget": 0,
+        "post_warmup_mean_grant_w": 0.0,
+        "mean_excess_w": 0.0
+      },
+      "protected_trace": [
+        {
+          "row": 0,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 5,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 5,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 3,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 5,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 3,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 5,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 5,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 5,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 5,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 3,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 3,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 1,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        }
+      ]
+    },
+    "step_1.5": {
+      "trials": 128,
+      "baseline_infeasible": 0,
+      "ambiguous": 122,
+      "shared_binding": {
+        "increment": 85,
+        "initial": 40,
+        "unavailable": 3
+      },
+      "after_warmup": 108,
+      "protected_binding": {
+        "warmup": 20,
+        "power": 31,
+        "increment": 43,
+        "unavailable": 3,
+        "initial": 31
+      },
+      "nominal": {
+        "mean_grant_w": 5000.0,
+        "zero_grants": 0,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 32,
+        "post_warmup_over_budget": 24,
+        "post_warmup_mean_grant_w": 5000.0,
+        "mean_excess_w": 82.94176350000225
+      },
+      "shared": {
+        "mean_grant_w": 3320.3125,
+        "zero_grants": 43,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 21,
+        "post_warmup_over_budget": 18,
+        "post_warmup_mean_grant_w": 3425.925925925926,
+        "mean_excess_w": 50.14451581250148
+      },
+      "guarded_single": {
+        "mean_grant_w": 4101.233943531246,
+        "zero_grants": 20,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 20,
+        "post_warmup_over_budget": 20,
+        "post_warmup_mean_grant_w": 4860.721710851848,
+        "mean_excess_w": 58.979343039063565
+      },
+      "protected": {
+        "mean_grant_w": 2817.7655881083965,
+        "zero_grants": 54,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 15,
+        "post_warmup_over_budget": 15,
+        "post_warmup_mean_grant_w": 3339.574030350692,
+        "mean_excess_w": 38.96721589453213
+      },
+      "freeze": {
+        "mean_grant_w": 0.0,
+        "zero_grants": 128,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 0,
+        "post_warmup_over_budget": 0,
+        "post_warmup_mean_grant_w": 0.0,
+        "mean_excess_w": 0.0
+      },
+      "protected_trace": [
+        {
+          "row": 0,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 2,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 3,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 4,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 4,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 6,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 5,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 4,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 4,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 6,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 4,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 2,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 144,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 168,
+          "states": 7,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 192,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 216,
+          "states": 7,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 240,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 312,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 360,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 384,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 408,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 432,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 576,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 600,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 624,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 648,
+          "states": 2,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 8,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 1,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 2,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 3,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 7,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 4,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 8,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 7,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 576,
+          "states": 8,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 8,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 8,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 6,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 7,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 144,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 168,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 192,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 216,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 240,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 312,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 360,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 384,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 408,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 432,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 2,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 6,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 2,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 744,
+          "states": 2,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        }
+      ]
+    },
+    "step_2.5": {
+      "trials": 128,
+      "baseline_infeasible": 0,
+      "ambiguous": 84,
+      "shared_binding": {
+        "increment": 125,
+        "unavailable": 3
+      },
+      "after_warmup": 108,
+      "protected_binding": {
+        "warmup": 20,
+        "power": 49,
+        "increment": 56,
+        "unavailable": 3
+      },
+      "nominal": {
+        "mean_grant_w": 4765.625,
+        "zero_grants": 6,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 29,
+        "post_warmup_over_budget": 22,
+        "post_warmup_mean_grant_w": 4768.518518518518,
+        "mean_excess_w": 63.78231793750206
+      },
+      "shared": {
+        "mean_grant_w": 4882.8125,
+        "zero_grants": 3,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 31,
+        "post_warmup_over_budget": 23,
+        "post_warmup_mean_grant_w": 4861.111111111111,
+        "mean_excess_w": 74.4506253437522
+      },
+      "guarded_single": {
+        "mean_grant_w": 3908.429698060543,
+        "zero_grants": 25,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 18,
+        "post_warmup_over_budget": 18,
+        "post_warmup_mean_grant_w": 4632.212975479163,
+        "mean_excess_w": 42.09624098828232
+      },
+      "protected": {
+        "mean_grant_w": 3990.1625205976525,
+        "zero_grants": 23,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 19,
+        "post_warmup_over_budget": 19,
+        "post_warmup_mean_grant_w": 4729.081505893515,
+        "mean_excess_w": 50.53779201367294
+      },
+      "freeze": {
+        "mean_grant_w": 0.0,
+        "zero_grants": 128,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 0,
+        "post_warmup_over_budget": 0,
+        "post_warmup_mean_grant_w": 0.0,
+        "mean_excess_w": 0.0
+      },
+      "protected_trace": [
+        {
+          "row": 0,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 1,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 1,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 1,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 3,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 2,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 1,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 1,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 1,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 1,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 1,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 1,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 1,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 1,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 4,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 4,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 1,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 1,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 1,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 1,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 1,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 2,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 2,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        }
+      ]
+    },
+    "drift_1.5": {
+      "trials": 128,
+      "baseline_infeasible": 0,
+      "ambiguous": 122,
+      "shared_binding": {
+        "increment": 81,
+        "initial": 43,
+        "unavailable": 4
+      },
+      "after_warmup": 108,
+      "protected_binding": {
+        "warmup": 20,
+        "power": 28,
+        "increment": 42,
+        "unavailable": 4,
+        "initial": 34
+      },
+      "nominal": {
+        "mean_grant_w": 5000.0,
+        "zero_grants": 0,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 32,
+        "post_warmup_over_budget": 24,
+        "post_warmup_mean_grant_w": 5000.0,
+        "mean_excess_w": 82.94176350000225
+      },
+      "shared": {
+        "mean_grant_w": 3164.0625,
+        "zero_grants": 47,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 20,
+        "post_warmup_over_budget": 17,
+        "post_warmup_mean_grant_w": 3240.740740740741,
+        "mean_excess_w": 48.7712568750014
+      },
+      "guarded_single": {
+        "mean_grant_w": 4101.233943531246,
+        "zero_grants": 20,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 20,
+        "post_warmup_over_budget": 20,
+        "post_warmup_mean_grant_w": 4860.721710851848,
+        "mean_excess_w": 58.979343039063565
+      },
+      "protected": {
+        "mean_grant_w": 2670.4716353310528,
+        "zero_grants": 58,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 15,
+        "post_warmup_over_budget": 15,
+        "post_warmup_mean_grant_w": 3165.003419651618,
+        "mean_excess_w": 38.96721589453213
+      },
+      "freeze": {
+        "mean_grant_w": 0.0,
+        "zero_grants": 128,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 0,
+        "post_warmup_over_budget": 0,
+        "post_warmup_mean_grant_w": 0.0,
+        "mean_excess_w": 0.0
+      },
+      "protected_trace": [
+        {
+          "row": 0,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 5,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 7,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 3,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 9,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 8,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 8,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 8,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 3,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 6,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 4,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 6,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 9,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 9,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 144,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 192,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 216,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 240,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 288,
+          "states": 9,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 312,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 360,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 384,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 408,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 432,
+          "states": 9,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 576,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 600,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 624,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 648,
+          "states": 2,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 8,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 9,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 4,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 8,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 8,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 8,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 8,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 576,
+          "states": 10,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 10,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 10,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 6,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 8,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 7,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 144,
+          "states": 7,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 168,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 192,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 216,
+          "states": 7,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 240,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 288,
+          "states": 9,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 312,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 360,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 384,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 408,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 432,
+          "states": 9,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 576,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 600,
+          "states": 4,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 648,
+          "states": 2,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 8,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 1,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 7,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 744,
+          "states": 2,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        }
+      ]
+    },
+    "drift_2.5": {
+      "trials": 128,
+      "baseline_infeasible": 0,
+      "ambiguous": 120,
+      "shared_binding": {
+        "increment": 125,
+        "unavailable": 3
+      },
+      "after_warmup": 108,
+      "protected_binding": {
+        "warmup": 20,
+        "power": 49,
+        "increment": 56,
+        "unavailable": 3
+      },
+      "nominal": {
+        "mean_grant_w": 4765.625,
+        "zero_grants": 6,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 29,
+        "post_warmup_over_budget": 22,
+        "post_warmup_mean_grant_w": 4768.518518518518,
+        "mean_excess_w": 63.78231793750206
+      },
+      "shared": {
+        "mean_grant_w": 4882.8125,
+        "zero_grants": 3,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 31,
+        "post_warmup_over_budget": 23,
+        "post_warmup_mean_grant_w": 4861.111111111111,
+        "mean_excess_w": 74.4506253437522
+      },
+      "guarded_single": {
+        "mean_grant_w": 3908.429698060543,
+        "zero_grants": 25,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 18,
+        "post_warmup_over_budget": 18,
+        "post_warmup_mean_grant_w": 4632.212975479163,
+        "mean_excess_w": 42.09624098828232
+      },
+      "protected": {
+        "mean_grant_w": 3990.1625205976525,
+        "zero_grants": 23,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 19,
+        "post_warmup_over_budget": 19,
+        "post_warmup_mean_grant_w": 4729.081505893515,
+        "mean_excess_w": 50.53779201367294
+      },
+      "freeze": {
+        "mean_grant_w": 0.0,
+        "zero_grants": 128,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 0,
+        "post_warmup_over_budget": 0,
+        "post_warmup_mean_grant_w": 0.0,
+        "mean_excess_w": 0.0
+      },
+      "protected_trace": [
+        {
+          "row": 0,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 3,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 2,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 2,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 3,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 1,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 5,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 2,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 2,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 2,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 1,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 3,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 4,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 2,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 2,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 2,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 4,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 4,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 6,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 2,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 3,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 2,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 2,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 2,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 2,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 2,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 1,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 2,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 2,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 2,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 2,
+          "grant_w": 4611.744644124992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 672,
+          "states": 2,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 2,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 2,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 1,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        }
+      ]
+    },
+    "persistent_1.5": {
+      "trials": 128,
+      "baseline_infeasible": 0,
+      "ambiguous": 122,
+      "shared_binding": {
+        "increment": 115,
+        "unavailable": 6,
+        "initial": 7
+      },
+      "after_warmup": 108,
+      "protected_binding": {
+        "warmup": 20,
+        "power": 44,
+        "increment": 53,
+        "unavailable": 6,
+        "initial": 5
+      },
+      "nominal": {
+        "mean_grant_w": 5000.0,
+        "zero_grants": 0,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 32,
+        "post_warmup_over_budget": 24,
+        "post_warmup_mean_grant_w": 5000.0,
+        "mean_excess_w": 82.94176350000225
+      },
+      "shared": {
+        "mean_grant_w": 4492.1875,
+        "zero_grants": 13,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 28,
+        "post_warmup_over_budget": 21,
+        "post_warmup_mean_grant_w": 4490.740740740741,
+        "mean_excess_w": 62.22020314062698
+      },
+      "guarded_single": {
+        "mean_grant_w": 4101.233943531246,
+        "zero_grants": 20,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 20,
+        "post_warmup_over_budget": 20,
+        "post_warmup_mean_grant_w": 4860.721710851848,
+        "mean_excess_w": 58.979343039063565
+      },
+      "protected": {
+        "mean_grant_w": 3686.332147394528,
+        "zero_grants": 31,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 17,
+        "post_warmup_over_budget": 17,
+        "post_warmup_mean_grant_w": 4368.986248763886,
+        "mean_excess_w": 40.74754673828224
+      },
+      "freeze": {
+        "mean_grant_w": 0.0,
+        "zero_grants": 128,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 0,
+        "post_warmup_over_budget": 0,
+        "post_warmup_mean_grant_w": 0.0,
+        "mean_excess_w": 0.0
+      },
+      "protected_trace": [
+        {
+          "row": 0,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 6,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 7,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 7,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 10,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 10,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 8,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 8,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 8,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 10,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 8,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 5,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 6,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 6,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 5,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 6,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 5,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 7,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 3,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 3,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 3,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 5,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 5,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 5,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 6,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 6,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 5,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 6,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 5,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 7,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 3,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 3,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 3,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 3,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 5,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 5,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 0,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 6,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 6,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 192,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 7,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 336,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 360,
+          "states": 7,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 10,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 10,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 576,
+          "states": 8,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 8,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 8,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 10,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 2,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        }
+      ]
+    },
+    "persistent_2.5": {
+      "trials": 128,
+      "baseline_infeasible": 0,
+      "ambiguous": 123,
+      "shared_binding": {
+        "increment": 101,
+        "unavailable": 4,
+        "initial": 23
+      },
+      "after_warmup": 108,
+      "protected_binding": {
+        "warmup": 20,
+        "power": 38,
+        "increment": 48,
+        "unavailable": 4,
+        "initial": 18
+      },
+      "nominal": {
+        "mean_grant_w": 4765.625,
+        "zero_grants": 6,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 29,
+        "post_warmup_over_budget": 22,
+        "post_warmup_mean_grant_w": 4768.518518518518,
+        "mean_excess_w": 63.78231793750206
+      },
+      "shared": {
+        "mean_grant_w": 3945.3125,
+        "zero_grants": 27,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 23,
+        "post_warmup_over_budget": 19,
+        "post_warmup_mean_grant_w": 3981.4814814814813,
+        "mean_excess_w": 65.26458509375158
+      },
+      "guarded_single": {
+        "mean_grant_w": 3908.429698060543,
+        "zero_grants": 25,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 18,
+        "post_warmup_over_budget": 18,
+        "post_warmup_mean_grant_w": 4632.212975479163,
+        "mean_excess_w": 42.09624098828232
+      },
+      "protected": {
+        "mean_grant_w": 3277.876164242185,
+        "zero_grants": 42,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 16,
+        "post_warmup_over_budget": 16,
+        "post_warmup_mean_grant_w": 3884.8902687314785,
+        "mean_excess_w": 51.81094166406328
+      },
+      "freeze": {
+        "mean_grant_w": 0.0,
+        "zero_grants": 128,
+        "grants_when_baseline_infeasible": 0,
+        "over_budget": 0,
+        "post_warmup_over_budget": 0,
+        "post_warmup_mean_grant_w": 0.0,
+        "mean_excess_w": 0.0
+      },
+      "protected_trace": [
+        {
+          "row": 0,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 8,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 8,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 9,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 8,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 10,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 10,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 8,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 8,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 8,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 10,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 8,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 5,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 8,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 8,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 192,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 336,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 360,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 384,
+          "states": 10,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 10,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 7,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 6,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 8,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 10,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 1,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 8,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 8,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 4827.32677162499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 192,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 216,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 336,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 360,
+          "states": 8,
+          "grant_w": 4512.914565999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 384,
+          "states": 10,
+          "grant_w": 4699.977065999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 408,
+          "states": 10,
+          "grant_w": 4862.912612874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 432,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 5,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 552,
+          "states": 6,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 576,
+          "states": 7,
+          "grant_w": 4529.08979224999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 600,
+          "states": 6,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 7,
+          "grant_w": 4478.717300374992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 10,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 8,
+          "grant_w": 4845.818862874992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 720,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 744,
+          "states": 3,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 0,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 24,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 48,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 72,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 96,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "warmup"
+        },
+        {
+          "row": 120,
+          "states": 8,
+          "grant_w": 4781.48692787499,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 144,
+          "states": 8,
+          "grant_w": 4804.26231849999,
+          "binding": "power",
+          "step": 1,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 168,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 192,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 216,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 240,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 264,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 288,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 312,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 336,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 360,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 384,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 408,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 432,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 456,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 480,
+          "states": 10,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 504,
+          "states": 8,
+          "grant_w": 5000.0,
+          "binding": "increment",
+          "step": 0,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 528,
+          "states": 6,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 552,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 576,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 600,
+          "states": 8,
+          "grant_w": 4395.94916724999,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 624,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 648,
+          "states": 0,
+          "grant_w": 0.0,
+          "binding": "unavailable",
+          "feasible": false
+        },
+        {
+          "row": 672,
+          "states": 10,
+          "grant_w": 4895.633315999992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        },
+        {
+          "row": 696,
+          "states": 8,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 720,
+          "states": 10,
+          "grant_w": 0.0,
+          "binding": "initial",
+          "feasible": false
+        },
+        {
+          "row": 744,
+          "states": 3,
+          "grant_w": 4993.652847249992,
+          "binding": "power",
+          "step": 8,
+          "state": null,
+          "feasible": true
+        }
+      ]
+    }
+  },
+  "injected_after_warmup": {
+    "trials": 648,
+    "methods": {
+      "nominal": {
+        "over_budget": 138,
+        "mean_grant_w": 4884.259259259259
+      },
+      "shared": {
+        "over_budget": 121,
+        "mean_grant_w": 4143.518518518518
+      },
+      "guarded_single": {
+        "over_budget": 114,
+        "mean_grant_w": 4746.4673431655065
+      },
+      "protected": {
+        "over_budget": 101,
+        "mean_grant_w": 4036.1028298807837
+      },
+      "freeze": {
+        "over_budget": 0,
+        "mean_grant_w": 0.0
+      }
+    }
+  }
+}

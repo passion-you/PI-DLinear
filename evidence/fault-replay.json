@@ -1,0 +1,300 @@
+{
+  "scope": "Retrospective MIT1 temperature fault injection. No independent PDU or fault labels.",
+  "start": "08/02/2021 17:12",
+  "end": "15/02/2021 17:11",
+  "slice_sha256": "96f9bab4fbf82b5885c503d67616f0b9ad309571a2bb69833bd0b368b50419d9",
+  "rows_train_calibration_test": [
+    7056,
+    2016,
+    1008
+  ],
+  "train_windows": 7044,
+  "calibration_windows": 2004,
+  "block_minutes": 24,
+  "balance_minutes": 12,
+  "test_anchors": 42,
+  "decision_times": [
+    "15/02/2021 0:47",
+    "15/02/2021 1:11",
+    "15/02/2021 1:35",
+    "15/02/2021 1:59",
+    "15/02/2021 2:23",
+    "15/02/2021 2:47",
+    "15/02/2021 3:11",
+    "15/02/2021 3:35",
+    "15/02/2021 3:59",
+    "15/02/2021 4:23",
+    "15/02/2021 4:47",
+    "15/02/2021 5:11",
+    "15/02/2021 5:35",
+    "15/02/2021 5:59",
+    "15/02/2021 6:23",
+    "15/02/2021 6:47",
+    "15/02/2021 7:11",
+    "15/02/2021 7:35",
+    "15/02/2021 7:59",
+    "15/02/2021 8:23",
+    "15/02/2021 8:47",
+    "15/02/2021 9:11",
+    "15/02/2021 9:35",
+    "15/02/2021 9:59",
+    "15/02/2021 10:23",
+    "15/02/2021 10:47",
+    "15/02/2021 11:11",
+    "15/02/2021 11:35",
+    "15/02/2021 11:59",
+    "15/02/2021 12:23",
+    "15/02/2021 12:47",
+    "15/02/2021 13:11",
+    "15/02/2021 13:35",
+    "15/02/2021 13:59",
+    "15/02/2021 14:23",
+    "15/02/2021 14:47",
+    "15/02/2021 15:11",
+    "15/02/2021 15:35",
+    "15/02/2021 15:59",
+    "15/02/2021 16:23",
+    "15/02/2021 16:47",
+    "15/02/2021 17:11"
+  ],
+  "threshold_quantile": 0.95,
+  "quantile_method": "higher",
+  "correction_grid_c": [
+    -4,
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3,
+    4
+  ],
+  "profiles": [
+    "step",
+    "drift",
+    "persistent"
+  ],
+  "fits": {
+    "temperature_gap": {
+      "median": [
+        0.9034962799999988
+      ],
+      "mad": [
+        0.2890102650000017
+      ],
+      "threshold": 2.0877244965675876
+    },
+    "node_residuals": {
+      "median": [
+        2145.2639344710615,
+        -1540.1409131060568
+      ],
+      "mad": [
+        3555.2937145479827,
+        4256.17917065884
+      ],
+      "threshold": 3.4285702151212107
+    },
+    "sum_difference": {
+      "median": [
+        494.10769179661963,
+        3439.9527674018245
+      ],
+      "mad": [
+        7606.970385148848,
+        1496.8982378368642
+      ],
+      "threshold": 3.3569816146749933
+    }
+  },
+  "unaltered": {
+    "trials": 42,
+    "alarms": {
+      "temperature_gap": 7,
+      "node_residuals": 4,
+      "sum_difference": 4
+    },
+    "no_feasible_hypothesis": 2,
+    "multiple_feasible_classes": 39
+  },
+  "injected": {
+    "1.5": {
+      "step": {
+        "trials": 168,
+        "alarms": {
+          "temperature_gap": 166,
+          "node_residuals": 105,
+          "sum_difference": 168
+        },
+        "no_feasible_hypothesis": 3,
+        "multiple_feasible_classes": 129,
+        "correct_channel_retained": 162,
+        "correct_channel_unique": 33
+      },
+      "drift": {
+        "trials": 168,
+        "alarms": {
+          "temperature_gap": 166,
+          "node_residuals": 86,
+          "sum_difference": 168
+        },
+        "no_feasible_hypothesis": 5,
+        "multiple_feasible_classes": 135,
+        "correct_channel_retained": 161,
+        "correct_channel_unique": 26
+      },
+      "persistent": {
+        "trials": 168,
+        "alarms": {
+          "temperature_gap": 166,
+          "node_residuals": 22,
+          "sum_difference": 118
+        },
+        "no_feasible_hypothesis": 6,
+        "multiple_feasible_classes": 154,
+        "correct_channel_retained": 159,
+        "correct_channel_unique": 5
+      }
+    },
+    "2.5": {
+      "step": {
+        "trials": 168,
+        "alarms": {
+          "temperature_gap": 168,
+          "node_residuals": 167,
+          "sum_difference": 168
+        },
+        "no_feasible_hypothesis": 3,
+        "multiple_feasible_classes": 14,
+        "correct_channel_retained": 158,
+        "correct_channel_unique": 144
+      },
+      "drift": {
+        "trials": 168,
+        "alarms": {
+          "temperature_gap": 168,
+          "node_residuals": 161,
+          "sum_difference": 168
+        },
+        "no_feasible_hypothesis": 4,
+        "multiple_feasible_classes": 33,
+        "correct_channel_retained": 161,
+        "correct_channel_unique": 128
+      },
+      "persistent": {
+        "trials": 168,
+        "alarms": {
+          "temperature_gap": 168,
+          "node_residuals": 36,
+          "sum_difference": 168
+        },
+        "no_feasible_hypothesis": 4,
+        "multiple_feasible_classes": 154,
+        "correct_channel_retained": 160,
+        "correct_channel_unique": 6
+      }
+    }
+  },
+  "both_temperatures_missing": {
+    "trials": 42,
+    "empty_sets": 42,
+    "zero_new_grants": 42
+  },
+  "synthetic_budget": {
+    "scope": "Synthetic constant power only. No MIT1 telemetry or controller actions.",
+    "config_w_c_minutes": {
+      "committed": 20000.0,
+      "cap": 50000.0,
+      "ramp": 20000.0,
+      "limits": [
+        60.0,
+        60.0
+      ],
+      "steps": 20
+    },
+    "observed_grid_per_channel_c": [
+      57,
+      58,
+      59
+    ],
+    "possible_offsets_c": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "outside_set_offset_c": [
+      1,
+      1
+    ],
+    "violation_tolerance_c": 1e-08,
+    "in_set": {
+      "nominal": {
+        "cases": 27,
+        "mean_grant_w": 20000.0,
+        "over_limit_cases": 6,
+        "max_excess_c": 0.618197,
+        "mean_unused_oracle_grant_w": 0.0
+      },
+      "freeze": {
+        "cases": 27,
+        "mean_grant_w": 0.0,
+        "over_limit_cases": 0,
+        "max_excess_c": 0.0,
+        "mean_unused_oracle_grant_w": 19280.4
+      },
+      "shared": {
+        "cases": 27,
+        "mean_grant_w": 18415.838,
+        "over_limit_cases": 0,
+        "max_excess_c": 0.0,
+        "mean_unused_oracle_grant_w": 864.562
+      },
+      "oracle": {
+        "cases": 27,
+        "mean_grant_w": 19280.4,
+        "over_limit_cases": 0,
+        "max_excess_c": 0.0,
+        "mean_unused_oracle_grant_w": 0.0
+      }
+    },
+    "outside_set": {
+      "nominal": {
+        "cases": 9,
+        "mean_grant_w": 20000.0,
+        "over_limit_cases": 5,
+        "max_excess_c": 0.855431,
+        "mean_unused_oracle_grant_w": 0.0
+      },
+      "freeze": {
+        "cases": 9,
+        "mean_grant_w": 0.0,
+        "over_limit_cases": 0,
+        "max_excess_c": 0.0,
+        "mean_unused_oracle_grant_w": 17156.244
+      },
+      "shared": {
+        "cases": 9,
+        "mean_grant_w": 18415.838,
+        "over_limit_cases": 5,
+        "max_excess_c": 0.237233,
+        "mean_unused_oracle_grant_w": 0.0
+      },
+      "oracle": {
+        "cases": 9,
+        "mean_grant_w": 17156.244,
+        "over_limit_cases": 0,
+        "max_excess_c": 0.0,
+        "mean_unused_oracle_grant_w": 0.0
+      }
+    }
+  }
+}
