@@ -36,7 +36,6 @@
 | --- | --- |
 | CCF A 类 | KDD 2026 研究赛道正式会议长文，共 12 页。SIGKDD 属于 CCF 数据库 / 数据挖掘 / 内容检索 A 类。[KDD 论文目录](https://kdd2026.kdd.org/papers/) · [CCF 官方目录](https://www.ccf.org.cn/Academic_Evaluation/DM_CS/) |
 | 近 12 个月发布代码 | 上游首提交为 `787cd5e`，提交日期 2026-05-29。公开 `v1.0.0` Release 于 2026-06-02 03:00:31（北京时间）发布。以 2026-12-26 核验日期为准，两个日期都在近 12 个月内。[首提交](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/commit/787cd5e0585b413daf7d28e5f2fda88b3a472dad) · [Release](https://github.com/mohammad-alshaikh-saleh/PI-DLinear/releases/tag/v1.0.0) |
-| 本届及历届未被同学选用 | **待课程选题登记表核对。** GitHub 记录可验证代码发布时间和版本，班级查重需依据课程内部记录。 |
 
 ## 2. 论文解决的问题
 
